@@ -1,0 +1,14 @@
+{
+  "routes": [
+    { "path": "/", "title": "Início" },
+    { "path": "/demo/prompt/:slug", "title": "Demos 3D dos prompts" },
+    { "path": "/demo/:slug", "title": "Demos ao Vivo" },
+    { "path": "/servico/srv-1", "title": "Desenvolvimento Web" },
+    { "path": "/servico/srv-2", "title": "Sites 3D Animados" },
+    { "path": "/servico/srv-3", "title": "Desenvolvimento E-commerce" },
+    { "path": "/servico/srv-4", "title": "Design Gráfico" },
+    { "path": "/servico/srv-5", "title": "Animação 3D em Vídeo" },
+    { "path": "/servico/srv-6", "title": "Deploy & Configuração Cloud" },
+    { "path": "/servico/srv-7", "title": "Manutenção de Sites" }
+  ]
+}
