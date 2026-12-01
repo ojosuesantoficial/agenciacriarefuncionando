@@ -123,14 +123,14 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             id="hero-main-heading"
             className="max-w-xl text-center font-display text-2xl font-extrabold leading-[1.22] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] xs:text-3xl xs:leading-[1.2] sm:text-4xl sm:leading-[1.16] lg:max-w-4xl lg:text-left lg:text-[40px] xl:max-w-5xl xl:text-[50px] 2xl:text-[54px]"
           >
-            Arquitetando Plataformas <span className="text-[#0075f7]">Web</span> de Última Geração &amp; Experiências 3D Imersivas
+            Nosso Negócio é Você Vender
           </h1>
 
           <p
             id="hero-subheading-text"
             className="mt-5 max-w-lg px-1 text-center text-xs font-normal leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] xs:mt-6 xs:px-0 xs:text-sm sm:mt-3.5 sm:max-w-xl sm:text-base md:mt-4.5 lg:mt-5 lg:max-w-4xl lg:text-left lg:text-[16px] xl:max-w-5xl xl:text-[17px]"
           >
-            Engenharia de produtos digitais de alta performance, comércio sob medida e experiências de marca modernas para empresas ambiciosas no mundo inteiro.
+            Uma agência que se preocupa unicamente em saber se estamos fazendo você vender de verdade.
           </p>
 
           <div
