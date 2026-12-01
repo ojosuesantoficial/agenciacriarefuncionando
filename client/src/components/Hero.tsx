@@ -14,6 +14,10 @@ import {
 import { SERVICES, whatsappLink } from "@/data/site";
 
 const SERVICE_ICONS: Record<string, { icon: typeof Globe; color: string; bg: string }> = {
+  "srv-3d-sites": { icon: Box, color: "text-violet-400", bg: "bg-violet-500/15 border-violet-400/30" },
+  "srv-ai-photos": { icon: Sparkles, color: "text-pink-400", bg: "bg-pink-500/15 border-pink-400/30" },
+  "srv-3d-videos": { icon: Film, color: "text-amber-400", bg: "bg-amber-500/15 border-amber-400/30" },
+  "srv-meta-ads": { icon: Palette, color: "text-sky-400", bg: "bg-sky-500/15 border-sky-400/30" },
   "srv-1": { icon: Globe, color: "text-sky-400", bg: "bg-sky-500/15 border-sky-400/30" },
   "srv-2": { icon: Box, color: "text-violet-400", bg: "bg-violet-500/15 border-violet-400/30" },
   "srv-3": { icon: ShoppingBag, color: "text-emerald-400", bg: "bg-emerald-500/15 border-emerald-400/30" },
@@ -24,6 +28,10 @@ const SERVICE_ICONS: Record<string, { icon: typeof Globe; color: string; bg: str
 };
 
 const SHORT_NAMES: Record<string, string> = {
+  "srv-3d-sites": "3D Web",
+  "srv-ai-photos": "Fotos IA",
+  "srv-3d-videos": "3D Vídeo",
+  "srv-meta-ads": "Meta Ads",
   "srv-1": "Web",
   "srv-2": "3D Web",
   "srv-3": "E-Com",
@@ -32,6 +40,8 @@ const SHORT_NAMES: Record<string, string> = {
   "srv-6": "Cloud",
   "srv-7": "Suporte",
 };
+
+const DEFAULT_SERVICE_META = { icon: Sparkles, color: "text-blue-300", bg: "bg-blue-500/15 border-blue-400/30" };
 
 const HIGHLIGHTS = [
   { title: "Nota Lighthouse 95+", text: "Core Web Vitals ultrarrápidos" },
@@ -173,7 +183,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             <div className="relative hidden items-center gap-2 rounded-full border border-white/20 bg-black/75 px-3 py-2 shadow-xl backdrop-blur-xl xl:gap-2.5 xl:px-4 lg:flex">
               <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0075f7]/70 to-transparent" />
               {SERVICES.map((service) => {
-                const meta = SERVICE_ICONS[service.id];
+                const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
                 const Icon = meta.icon;
                 return (
                   <a
@@ -201,7 +211,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
               <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0075f7]/60 to-transparent" />
               <div className="mb-2.5 flex items-center justify-center gap-1.5 xs:gap-2 xs:mb-3 sm:mb-2 md:gap-2.5">
                 {SERVICES.slice(0, 4).map((service) => {
-                  const meta = SERVICE_ICONS[service.id];
+                  const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
                   const Icon = meta.icon;
                   return (
                     <a
@@ -225,7 +235,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
               </div>
               <div className="mx-auto flex max-w-md items-center justify-center gap-1.5 xs:gap-2 sm:max-w-lg">
                 {SERVICES.slice(4).map((service) => {
-                  const meta = SERVICE_ICONS[service.id];
+                  const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
                   const Icon = meta.icon;
                   return (
                     <a
