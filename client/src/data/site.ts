@@ -416,6 +416,23 @@ export const PROJECTS: Project[] = [
     metrics: "Demo interna · Fine dining · Menu modal · Reserva de mesa",
     type: "website",
   },
+  {
+    id: "prompt-soda",
+    title: "Soda — Experiência 3D de Bebida Premium",
+    description:
+      "Uma experiência de produto em 3D Motion com lata central inclinada pelo cursor, sabores interativos, frutas flutuantes, bolhas e transições cinematográficas.",
+    category: "Sites 3D Animados",
+    businessCategory: "Restaurante",
+    demoSlug: "soda",
+    subcategory: "Experiências Interativas de Produto 3D",
+    technologies: ["React", "Google Model Viewer", "GSAP Motion", "Parallax 3D", "Interação por Cursor", "Tailwind CSS"],
+    imageUrl: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png",
+    liveUrl: "/demo/prompt/soda",
+    client: "Projeto experimental Criare",
+    year: "2026",
+    metrics: "Demo interna · Lata 3D · Troca de sabores · Campo de força do cursor",
+    type: "website",
+  },
 ];
 
 export const PORTFOLIO_CATEGORIES: (BusinessCategory | "Todos")[] = [

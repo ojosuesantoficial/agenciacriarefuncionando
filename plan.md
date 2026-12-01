@@ -32,3 +32,5 @@ Posicionamento: a Criare transforma uma ideia ou referência em um site publicá
 O projeto `Basilico — Restaurante Fine Dining` é cadastrado como um novo quadrante imediatamente após `Maison Horlogerie`, sem substituir o projeto existente. Ele usa a categoria de negócio `Restaurante`, a disciplina `Sites 3D Animados` e abre a demo interna `/demo/prompt/basilico`, já renderizada pela variante cinematográfica de restaurante.
 
 A hero do Basilico agora usa camadas com profundidade real: o movimento do mouse desloca o fundo, o halo orbital, a tipografia e o card de vídeo em velocidades diferentes, criando parallax 3D imersivo. O vídeo de prato funciona como camada focal e a interface volta ao centro ao sair do hero.
+
+O projeto `Soda — Experiência 3D de Bebida Premium` é o quadrante seguinte da categoria `Restaurante`. Sua demo usa `model-viewer` para a lata 3D, frutas e folhas flutuantes, bolhas em loop, inclinação guiada pelo cursor, parallax em camadas e troca interativa entre os sabores Classic e Zero Lime.

@@ -1,6 +1,6 @@
 import type { BusinessCategory } from "@/data/site";
 
-export type PromptDemoKind = "watch" | "restaurant" | "designer" | "northline" | "luxonn" | "agency" | "travel";
+export type PromptDemoKind = "watch" | "restaurant" | "soda" | "designer" | "northline" | "luxonn" | "agency" | "travel";
 
 export interface PromptDemoSite {
   slug: string;
@@ -42,6 +42,18 @@ export const PROMPT_DEMOS: PromptDemoSite[] = [
     surface: "#070707",
     text: "#ffffff",
     media: "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/restaurant_bg.png",
+  },
+  {
+    slug: "soda",
+    brand: "Soda",
+    title: "Pure Zero Refreshment.",
+    category: "Restaurante",
+    kind: "soda",
+    description: "Uma bebida zero açúcar apresentada em uma experiência 3D interativa, com sabores que respondem ao cursor e uma lata que acompanha o olhar.",
+    eyebrow: "Premium beverage · Zero compromise",
+    accent: "#fbcfe8",
+    surface: "#011411",
+    text: "#ffffff",
   },
   {
     slug: "zedian",

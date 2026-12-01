@@ -1,5 +1,5 @@
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronLeft, ChevronRight, Circle, Compass, ExternalLink, Menu, MoveUpRight, Play, Plus, Sparkles, Star, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { PROMPT_DEMOS, type PromptDemoSite } from "@/data/promptDemos";
 import { whatsappLink } from "@/data/site";
 
@@ -128,6 +128,47 @@ function RestaurantVisual({ demo }: { demo: PromptDemoSite }) {
   </div>;
 }
 
+const SODA = {
+  can: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/deit_soda2.glb",
+  leaf: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/leaves.glb",
+  fruit: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/cherry.glb",
+  berry: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/blueberry.glb",
+  classic: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Green%20Soda.png",
+  zero: "https://api.getlayers.ai/storage/v1/object/public/public/assets/soda-14ff8a788d/Blue%20Soda.png",
+};
+const SodaModel = "model-viewer" as unknown as React.ElementType;
+
+function SodaVisual({ demo }: { demo: PromptDemoSite }) {
+  const [zero, setZero] = useState(false);
+  const [switching, setSwitching] = useState(false);
+  const [pointer, setPointer] = useState({ x: 0, y: 0 });
+  useEffect(() => {
+    if (document.querySelector("script[data-soda-model-viewer]")) return;
+    const script = document.createElement("script");
+    script.type = "module";
+    script.src = "https://unpkg.com/@google/model-viewer/dist/model-viewer.min.js";
+    script.dataset.sodaModelViewer = "true";
+    document.head.appendChild(script);
+  }, []);
+  const move = (event: React.MouseEvent<HTMLElement>) => {
+    const rect = event.currentTarget.getBoundingClientRect();
+    setPointer({ x: (event.clientX - rect.left) / rect.width - .5, y: (event.clientY - rect.top) / rect.height - .5 });
+  };
+  const depth = (amount: number) => ({ transform: `translate3d(${pointer.x * amount}px, ${pointer.y * amount}px, 0)` });
+  const change = (next: boolean) => {
+    if (next === zero || switching) return;
+    setSwitching(true);
+    window.setTimeout(() => { setZero(next); setSwitching(false); }, 900);
+  };
+  const fruitPositions = ["left-[17%] top-[23%]", "left-[38%] top-[62%]", "right-[15%] top-[27%]", "right-[28%] top-[12%]", "left-[10%] bottom-[15%]", "right-[8%] bottom-[18%]"];
+  return <main onMouseMove={move} onMouseLeave={() => setPointer({ x: 0, y: 0 })} className="relative min-h-screen overflow-hidden text-white" style={{ background: `radial-gradient(circle at center, ${zero ? "#0a4770" : "#087b68"} 0%, ${zero ? "#04243d" : "#033d32"} 46%, #010b0d 100%)` }}>
+    <div className="pointer-events-none fixed inset-0 z-0 opacity-50" style={depth(-18)}><div className="absolute left-1/2 top-1/2 h-[72vh] w-[72vh] -translate-x-1/2 -translate-y-1/2 rounded-full border border-white/10 shadow-[0_0_160px_rgba(251,207,232,.12)]" /></div>
+    <div className="pointer-events-none fixed inset-0 z-0">{Array.from({ length: 20 }, (_, i) => <span key={i} className="soda-bubble" style={{ left: `${(i * 43) % 100}%`, animationDelay: `${(i % 8) * -.8}s`, animationDuration: `${5 + i % 5}s`, width: `${10 + i % 4 * 6}px`, height: `${10 + i % 4 * 6}px` }} />)}</div>
+    <header className="relative z-30 flex items-center justify-between px-5 py-6 sm:px-10 lg:px-16"><a href="/" className="flex items-center gap-2 font-serif text-2xl"><span className="grid h-8 w-8 place-items-center rounded-full border border-white/60">+</span>Soda</a><nav className="hidden gap-1 rounded-full border border-white/20 bg-white/[.08] p-1 backdrop-blur-xl md:flex">{["Home", "Ingredients", "Taste", "Eco", "Reviews"].map((item, i) => <a key={item} href={i ? "#soda-work" : "#soda-home"} className={`rounded-full px-4 py-2 text-[11px] font-medium ${i ? "text-white/65 hover:bg-white/10" : "bg-[#fbcfe8] text-[#011d17]"}`}>{item}</a>)}</nav><a href={whatsappLink("Olá! Quero criar uma experiência 3D Motion como a Soda.")} target="_blank" rel="noreferrer" className="rounded-full bg-black/40 px-5 py-3 text-xs font-bold">Contact Us</a></header>
+    <section id="soda-home" className="relative z-10 flex min-h-[calc(100vh-88px)] items-center px-5 pb-12 sm:px-10 lg:px-16"><div className="absolute inset-0 [perspective:1200px]"><div className="pointer-events-none absolute inset-0" style={depth(-35)}>{["left-[12%] top-[12%]", "right-[10%] top-[42%]", "left-[28%] bottom-[9%]"].map((position, i) => <SodaModel key={position} className={`absolute ${position} h-20 w-20 opacity-60`} src={SODA.leaf} camera-orbit={`${i * 55}deg 75deg 105%`} interaction-prompt="none" />)}</div><div className="pointer-events-none absolute inset-0 z-20" style={depth(55)}>{fruitPositions.map((position, i) => <SodaModel key={position} className={`absolute ${position} h-20 w-20 sm:h-32 sm:w-32 drop-shadow-xl`} src={zero ? SODA.berry : SODA.fruit} camera-orbit={`${i * 35}deg 75deg 105%`} interaction-prompt="none" />)}</div><div className={`absolute left-1/2 top-1/2 z-10 flex h-full w-full -translate-x-1/2 -translate-y-1/2 items-center justify-center ${switching ? "soda-can-switch" : "soda-can-float"}`} style={{ ...depth(24), transformStyle: "preserve-3d" }}><SodaModel className="h-[72vh] w-[78vw] max-w-[720px]" src={SODA.can} alt="Diet Soda 3D Model" disable-zoom="true" environment-image="neutral" camera-orbit={`${pointer.x * 40}deg ${90 + pointer.y * 20}deg 380%`} field-of-view="30deg" interaction-prompt="none" style={{ filter: switching ? "blur(7px)" : zero ? "hue-rotate(80deg) saturate(1.3)" : "saturate(1.1)" }} /></div></div><div className="relative z-30 flex w-full items-center justify-between gap-8"><div className="max-w-[430px]" style={depth(-22)}><p className="text-[10px] font-bold uppercase tracking-[.35em] text-white/65">{demo.eyebrow}</p><h1 className="mt-7 font-serif text-7xl leading-[.78] sm:text-8xl lg:text-[9rem]"><span className="text-white/80">Pure</span><br />Zero</h1><p className="mt-7 max-w-sm text-sm leading-7 text-white/70">Unleash o sabor cristalino sem açúcar. Refrescância redefinida em cada bolha.</p><a href="#soda-work" className="mt-8 inline-flex items-center gap-5 rounded-full bg-black/45 py-1 pl-6 pr-1 text-sm font-bold">Shop Now <span className="grid h-10 w-10 place-items-center rounded-full bg-[#fbcfe8] text-2xl text-[#011d17]">+</span></a></div><div className="hidden w-[350px] flex-col items-end gap-8 text-right lg:flex" style={depth(28)}><div className="flex gap-3">{[[false, SODA.classic, "Diet Classic"], [true, SODA.zero, "Zero Lime"]].map(([isZero, image, label]) => <button key={String(label)} type="button" onClick={() => change(isZero as boolean)} className={`group w-32 rounded-[1.7rem] border p-3 pt-14 text-left backdrop-blur-xl ${zero === isZero ? "border-[#fbcfe8] bg-white/[.1]" : "border-white/10 bg-white/[.04]"}`}><img src={image as string} alt={label as string} className="mx-auto -mt-20 h-36 w-full object-contain drop-shadow-xl transition group-hover:-translate-y-3" /><span className="mt-3 block text-[11px] font-bold">{label as string}</span><span className="mt-1 block text-[10px] text-white/60">$2.99</span></button>)}</div><h2 className="font-serif text-6xl leading-[.8] text-white/85">Refreshingly<br /><span className="text-white/65">Clean</span></h2><p className="text-[10px] uppercase tracking-[.3em] text-white/50">Mova o mouse para inclinar a lata<br />Clique em um sabor para transformar o palco</p></div></div></section><section id="soda-work" className="absolute bottom-3 left-1/2 z-30 -translate-x-1/2 text-center text-[9px] uppercase tracking-[.3em] text-white/40">{zero ? "Zero Lime · Blue Edition" : "Classic · Original Edition"} · 3D interactive experience</section>
+  </main>;
+}
+
 function DesignerVisual({ demo }: { demo: PromptDemoSite }) {
   const [stack, setStack] = useState(0);
   const works = ["Identity systems", "Digital products", "Editorial worlds"];
@@ -211,5 +252,5 @@ function TravelVisual({ demo }: { demo: PromptDemoSite }) {
 export default function PromptDemo({ slug }: { slug: string }) {
   const demo = PROMPT_DEMOS.find((item) => item.slug === slug);
   if (!demo) return <main className="grid min-h-screen place-items-center bg-black p-6 text-center text-white"><div><h1 className="font-display text-4xl font-black">Demo não encontrada.</h1><a href="/" className="mt-6 inline-flex rounded-full bg-white px-5 py-3 text-xs font-black text-black">Voltar para Criare</a></div></main>;
-  return <main id="home" style={{ backgroundColor: demo.surface, color: demo.text }}><PromptNav demo={demo} />{demo.kind === "watch" && <WatchVisual demo={demo} />}{demo.kind === "restaurant" && <RestaurantVisual demo={demo} />}{demo.kind === "designer" && <DesignerVisual demo={demo} />}{demo.kind === "northline" && <RealEstateVisual demo={demo} />}{demo.kind === "luxonn" && <RealEstateVisual demo={demo} luxonn />}{demo.kind === "agency" && <AgencyVisual demo={demo} />}{demo.kind === "travel" && <TravelVisual demo={demo} />}<footer id="contact" className="border-t border-white/10 bg-black/25 px-5 py-12 text-center text-white sm:px-12"><p className="text-[10px] font-bold uppercase tracking-[.3em] text-white/40">Demo criada dentro da Agência Criare</p><a href={whatsappLink(`Olá! Quero criar um site inspirado no demo ${demo.brand}. Pode me ajudar?`)} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-black text-white">Falar no WhatsApp <ArrowRight className="h-4 w-4" /></a><a href="/" className="mx-auto mt-7 flex w-fit items-center gap-1 text-[10px] font-bold uppercase tracking-[.2em] text-white/40 hover:text-white">Voltar aos projetos <ExternalLink className="h-3 w-3" /></a></footer></main>;
+  return <main id="home" style={{ backgroundColor: demo.surface, color: demo.text }}><PromptNav demo={demo} />{demo.kind === "watch" && <WatchVisual demo={demo} />}{demo.kind === "restaurant" && <RestaurantVisual demo={demo} />}{demo.kind === "soda" && <SodaVisual demo={demo} />}{demo.kind === "designer" && <DesignerVisual demo={demo} />}{demo.kind === "northline" && <RealEstateVisual demo={demo} />}{demo.kind === "luxonn" && <RealEstateVisual demo={demo} luxonn />}{demo.kind === "agency" && <AgencyVisual demo={demo} />}{demo.kind === "travel" && <TravelVisual demo={demo} />}<footer id="contact" className="border-t border-white/10 bg-black/25 px-5 py-12 text-center text-white sm:px-12"><p className="text-[10px] font-bold uppercase tracking-[.3em] text-white/40">Demo criada dentro da Agência Criare</p><a href={whatsappLink(`Olá! Quero criar um site inspirado no demo ${demo.brand}. Pode me ajudar?`)} target="_blank" rel="noreferrer" className="mt-5 inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-xs font-black text-white">Falar no WhatsApp <ArrowRight className="h-4 w-4" /></a><a href="/" className="mx-auto mt-7 flex w-fit items-center gap-1 text-[10px] font-bold uppercase tracking-[.2em] text-white/40 hover:text-white">Voltar aos projetos <ExternalLink className="h-3 w-3" /></a></footer></main>;
 }

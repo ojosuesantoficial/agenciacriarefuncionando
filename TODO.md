@@ -12,3 +12,4 @@
 - [x] **Remoção do ORSISH:** o quadrante “Animação 3D da Coleira ORSISH” não faz mais parte do portfólio.
 - [x] **Novo quadrante Basilico:** adicionar “Basilico — Restaurante Fine Dining” ao lado de Maison Horlogerie no portfólio, com categoria Restaurante e link para a demo 3D/motion interna `/demo/prompt/basilico`.
 - [x] **Basilico 3D Motion imersivo:** movimento do mouse controla camadas de profundidade do hero, halo orbital, tipografia e card de vídeo; o vídeo do prato fica em destaque e o parallax retorna ao centro ao deixar a área.
+- [x] **Novo quadrante Soda:** criar e adicionar “Soda — Experiência 3D de Bebida Premium” na categoria Restaurante, com lata 3D, parallax, frutas/folhas flutuantes, bolhas, troca de sabor e rota `/demo/prompt/soda`.
