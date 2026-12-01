@@ -26,8 +26,11 @@ export const NAV_LINKS = [
 ];
 
 export type ServiceCategory =
-  | "Desenvolvimento Web"
   | "Sites 3D Animados"
+  | "Fotos Feitas com IA"
+  | "Videos 3D Animados"
+  | "Criativos Para Anuncios Meta Ads & Tráfego Pago Midias Sociais"
+  | "Desenvolvimento Web"
   | "Desenvolvimento E-commerce"
   | "Design Gráfico"
   | "Animação 3D em Vídeo"
@@ -74,189 +77,64 @@ export interface Service {
 
 export const SERVICES: Service[] = [
   {
-    id: "srv-1",
+    id: "srv-3d-sites",
     number: "01",
-    title: "Desenvolvimento Web",
-    category: "Engenharia",
-    icon: "Globe",
-    description:
-      "Aplicações web sob medida, sites WordPress e plataformas de alta performance feitas para o seu negócio. Rápidas, responsivas e prontas para SEO.",
-    longDescription:
-      "Desenvolvemos sites e aplicações web escritos à mão, sem templates genéricos: arquitetura limpa, animações fluidas e performance de primeira linha para empresas que querem se destacar.",
-    tech: ["Código Sob Medida", "WordPress & CMS", "Tailwind & TS", "Next.js 15"],
-    subcategories: [
-      "Sites Empresariais",
-      "Sites de Portfólio",
-      "Landing Pages",
-      "Sites Corporativos",
-      "Sites Personalizados",
-      "Redesign & Revitalização",
-    ],
-    deliverables: [
-      "Código próprio e aplicações web modernas",
-      "Integração com WordPress & CMS",
-      "SEO e Core Web Vitals 99+",
-      "Código-fonte completo e painel administrativo",
-    ],
-    timeline: "Definido conforme o escopo do projeto",
-    image: "/images/services/service_web_dev_1790513257884.jpg",
-    accent: "sky",
-  },
-  {
-    id: "srv-2",
-    number: "02",
     title: "Sites 3D Animados",
-    category: "Tecnologia Criativa",
+    category: "Experiências Imersivas",
     icon: "Box",
-    description:
-      "Experiências digitais imersivas em três disciplinas distintas: atmosferas 3D cinematográficas, produtos interativos no hero e revelações guiadas por scroll.",
-    longDescription:
-      "Criamos experiências espaciais com qualidade de cinema, modelos interativos acelerados por GPU e atmosferas WebGL fluidas, otimizadas para 60 FPS.",
-    tech: ["Three.js & 3D WebGL", "Shaders WebGL", "Canvas 60 FPS"],
-    subcategories: [
-      "Experiências Interativas de Produto 3D",
-      "Sites 3D Cinematográficos",
-      "Animação Guiada por Scroll",
-    ],
-    deliverables: [
-      "Hero interativo com motor de variantes de produto",
-      "Fundos cinematográficos em vídeo por seção",
-      "Scrub frame-a-frame no padrão Apple",
-      "Streaming abaixo de 2MB e 60 FPS no celular",
-    ],
+    description: "Sites 3D Motion imersivos que transformam sua marca em uma experiência viva, interativa e memorável.",
+    longDescription: "Criamos sites 3D Motion com parallax, WebGL, modelos interativos, vídeo e narrativa visual para sua empresa vender mais e se diferenciar.",
+    tech: ["Three.js & WebGL", "Motion 3D", "React & TypeScript", "Experiência 60 FPS"],
+    subcategories: ["Experiências Interativas de Produto 3D", "Sites 3D Cinematográficos", "Animação Guiada por Scroll"],
+    deliverables: ["Hero 3D interativo", "Modelos e produtos em movimento", "Parallax responsivo", "Otimização para mobile"],
     timeline: "Definido conforme o escopo do projeto",
     image: "/images/services/service_3d_web_1790513273723.jpg",
     accent: "violet",
   },
   {
-    id: "srv-3",
-    number: "03",
-    title: "Desenvolvimento E-commerce",
-    category: "Comércio",
-    icon: "ShoppingBag",
-    description:
-      "Lojas virtuais de alta conversão em Shopify, WooCommerce ou arquitetura própria em React / Next.js, com checkout rápido e pagamentos seguros.",
-    longDescription:
-      "Montamos operações de venda completas — do catálogo ao checkout — com foco absoluto em conversão, velocidade e experiência de compra impecável.",
-    tech: ["Shopify & Plus", "WooCommerce", "Loja Sob Medida", "Checkout Stripe"],
-    subcategories: [
-      "Loja para Qualquer Nicho",
-      "Atacado B2B & Compras em Volume",
-      "Marketplace Multivendedor",
-      "Produtos Digitais & Assinaturas",
-    ],
-    deliverables: [
-      "Lojas Shopify, WooCommerce e React sob medida",
-      "Carrinho em menos de 1s e checkout em 1 clique",
-      "Sincronização de estoque e moedas",
-      "Otimização de funil e taxa de conversão",
-    ],
-    timeline: "Definido conforme o escopo do projeto",
-    image: "/images/services/service_ecommerce_1790513288467.jpg",
-    accent: "emerald",
-  },
-  {
-    id: "srv-4",
-    number: "04",
-    title: "Design Gráfico",
-    category: "Design & Identidade",
-    icon: "Palette",
-    description:
-      "Identidades de marca memoráveis, logotipos, materiais de marketing e visuais modernos que fazem o seu negócio se destacar.",
-    longDescription:
-      "Construímos sistemas visuais completos: estratégia de marca, tipografia, paleta, vetores e peças de campanha com acabamento premium.",
-    tech: ["Figma Systems", "Brand Kits", "Vetores", "Tipografia"],
-    subcategories: [
-      "Design de Logo",
-      "Design de Produto",
-      "Design de Thumbnail",
-      "Design para Redes Sociais",
-    ],
-    deliverables: [
-      "Manual de marca completo e kit vetorial",
-      "Design system no Figma",
-      "Arquivos em alta resolução",
-      "Regras de tipografia e paleta",
-    ],
+    id: "srv-ai-photos",
+    number: "02",
+    title: "Fotos Feitas com IA",
+    category: "Direção Visual",
+    icon: "Sparkles",
+    description: "Fotos profissionais criadas com inteligência artificial para apresentar seus produtos, sua marca e suas campanhas com alto impacto.",
+    longDescription: "Desenvolvemos imagens comerciais com direção de arte, composição, iluminação e acabamento profissional, prontas para catálogo, site e redes sociais.",
+    tech: ["Direção de Arte IA", "Product Photography", "Composição Visual", "Pós-produção"],
+    subcategories: ["Fotos de Produtos", "Campanhas de Marca", "Imagens para Catálogo", "Conteúdo para Redes Sociais"],
+    deliverables: ["Direção visual da campanha", "Imagens em alta resolução", "Variações para feed e stories", "Arquivos prontos para anúncios"],
     timeline: "Definido conforme o escopo do projeto",
     image: "/images/services/service_brand_design_1790513301396.jpg",
     accent: "pink",
   },
   {
-    id: "srv-5",
-    number: "05",
-    title: "Animação 3D em Vídeo",
+    id: "srv-3d-videos",
+    number: "03",
+    title: "Videos 3D Animados",
     category: "Estúdio de Vídeo",
     icon: "Film",
-    description:
-      "Vídeos curtos em 3D, revelações de logo, demonstrações de produto e promos para redes sociais com alto impacto.",
-    longDescription:
-      "Produzimos animações 3D cinematográficas, com iluminação realista, som e cortes otimizados para cada plataforma.",
-    tech: ["3D Cinematográfico", "4K 60fps", "WebM Transparente", "Efeitos Sonoros"],
-    subcategories: [
-      "Animação de Logo",
-      "Animação de Produto",
-      "Animação de Marca",
-      "Vídeos Promocionais",
-    ],
-    deliverables: [
-      "Master 4K 60fps (até 1 minuto)",
-      "WebM com canal alpha para sites",
-      "Efeitos sonoros e legendas cinéticas",
-      "Formatos multiplataforma (16:9, 9:16)",
-    ],
+    description: "Vídeos 3D animados para apresentar produtos, lançar ofertas e fazer sua marca chamar atenção nas redes sociais.",
+    longDescription: "Produzimos vídeos 3D com direção cinematográfica, animação de produto, ritmo de anúncio e formatos adaptados para cada plataforma.",
+    tech: ["3D Cinematográfico", "Motion Design", "4K 60fps", "Formatos para Social"],
+    subcategories: ["Animação de Produto", "Vídeos Promocionais", "Revelação de Logo", "Conteúdo para Reels"],
+    deliverables: ["Master 4K", "Versões 16:9, 1:1 e 9:16", "Animação de produto", "Cortes para campanhas"],
     timeline: "Definido conforme o escopo do projeto",
     image: "/images/services/service_video_anim_1790513313691.jpg",
     accent: "amber",
   },
   {
-    id: "srv-6",
-    number: "06",
-    title: "Deploy & Configuração Cloud",
-    category: "Cloud & Infraestrutura",
-    icon: "Cloud",
-    description:
-      "Hospedagem em cloud sem downtime, configuração de VPS, pipelines de CI/CD automatizados e segurança de domínio.",
-    longDescription:
-      "Colocamos o seu produto no ar com infraestrutura profissional: CDN global, SSL, containers, monitoramento e automação de deploy.",
-    tech: ["Cloudflare Edge", "Linux VPS & Docker", "Vercel & AWS", "SSL / HSTS"],
-    subcategories: [
-      "Deploy de Frontend & Aplicações",
-      "Configuração de Linux VPS & Docker",
-      "Domínio, DNS & Segurança Cloudflare",
-      "CI/CD Automatizado & GitHub Actions",
-    ],
-    deliverables: [
-      "Infraestrutura Cloudflare / AWS / Azure / Vercel",
-      "SSL e HSTS automatizados",
-      "Cache global na borda (CDN)",
-      "Pipelines CI/CD com GitHub Actions",
-    ],
+    id: "srv-meta-ads",
+    number: "04",
+    title: "Criativos Para Anuncios Meta Ads & Tráfego Pago Midias Sociais",
+    category: "Performance Criativa",
+    icon: "Palette",
+    description: "Criativos estratégicos para Meta Ads e mídias sociais, pensados para atrair atenção, gerar cliques e aumentar suas vendas.",
+    longDescription: "Unimos direção criativa, copy visual e variações de anúncios para criar campanhas de tráfego pago com mais testes, clareza e potencial de conversão.",
+    tech: ["Meta Ads", "Criativos de Performance", "Copy Visual", "Testes A/B"],
+    subcategories: ["Anúncios para Instagram", "Anúncios para Facebook", "Criativos para Conversão", "Variações para Testes A/B"],
+    deliverables: ["Conceito criativo da campanha", "Artes estáticas e em movimento", "Variações para públicos", "Formatos para Meta Ads e social"],
     timeline: "Definido conforme o escopo do projeto",
-    image: "/images/services/service_cloud_setup_1790513329153.jpg",
-    accent: "cyan",
-  },
-  {
-    id: "srv-7",
-    number: "07",
-    title: "Manutenção de Sites",
-    category: "Suporte & SRE",
-    icon: "ShieldCheck",
-    description:
-      "Monitoramento de disponibilidade 24/7, atualizações de segurança, correção de bugs e otimização contínua de velocidade.",
-    longDescription:
-      "Cuidamos do seu site todos os dias: monitoramento, patches, backup, hardening e ajustes finos de performance.",
-    tech: ["Monitoramento 24/7", "Correção de Bugs", "Velocidade 95+", "Patches"],
-    subcategories: ["Correção de Bugs", "Atualizações", "Otimização de Performance"],
-    deliverables: [
-      "Alertas de disponibilidade em tempo real",
-      "Auditorias de segurança proativas",
-      "Tuning de consultas e banco de dados",
-      "SLA de resposta prioritária",
-    ],
-    timeline: "Definido conforme o escopo do projeto",
-    image: "/images/services/service_maintenance_1790513345000.jpg",
-    accent: "teal",
+    image: "/images/services/service_brand_design_1790513301396.jpg",
+    accent: "sky",
   },
 ];
 

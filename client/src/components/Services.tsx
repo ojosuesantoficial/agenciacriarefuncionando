@@ -44,10 +44,10 @@ export default function Services({ onOpenService, onRequestQuote }: ServicesProp
             <span>Capacidades &amp; Engenharia Multi-Stack</span>
           </div>
           <h2 className="max-w-3xl font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-[#0e0e0e] xs:text-3xl sm:text-4xl sm:leading-tight md:text-5xl">
-            Engenharia Digital de Precisão &amp; Serviços Criativos
+            Veja Nossos Serviços
           </h2>
           <p className="mt-2 max-w-3xl text-xs text-neutral-600 sm:mt-4 sm:text-base lg:text-lg">
-            Explore nossas capacidades especializadas de criação e engenharia, feitas para elevar o seu negócio — com precisão, velocidade e zero limitações.
+            Te ajudamos a alavancar seu negócio vendendo mais, com Videos 3D Animados, Fotos Profissionais Feitas com IA & Sites 3D Animados Motions para seu negócio lucrar muito.
           </p>
         </div>
 
