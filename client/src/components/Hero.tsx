@@ -151,9 +151,9 @@ export default function Hero({ onStartProject, onViewPortfolio, variant = "sites
             <button
               id="hero-btn-start-project"
               onClick={onStartProject}
-              className="group relative flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] via-[#0065ea] to-[#a855f7] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(109,40,217,0.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_12px_32px_rgba(168,85,247,0.7)] active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
+              className={`group relative flex flex-1 items-center justify-center gap-2 rounded-full px-5 py-3 text-sm font-semibold text-white transition-all duration-300 hover:scale-[1.02] active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6 ${isFotos ? "bg-blue-600 shadow-[0_8px_24px_rgba(37,99,235,0.5)] hover:bg-blue-700 hover:shadow-[0_12px_32px_rgba(37,99,235,0.65)]" : "bg-gradient-to-r from-[#6d28d9] via-[#0065ea] to-[#a855f7] shadow-[0_8px_24px_rgba(109,40,217,0.5)] hover:shadow-[0_12px_32px_rgba(168,85,247,0.7)]"}`}
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-purple-200 xs:h-4 xs:w-4" />
+              <Sparkles className={`h-3.5 w-3.5 shrink-0 xs:h-4 xs:w-4 ${isFotos ? "text-blue-100" : "text-purple-200"}`} />
               <span className="whitespace-nowrap tracking-wide">Começar Projeto</span>
               <ArrowRight className="hidden h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1 xs:inline xs:h-4 xs:w-4" />
             </button>

@@ -56,11 +56,9 @@ export default function Header({ isServicePage, siteLabel = "Agencia Criare", va
   }, [open]);
 
   const dark = !isServicePage && overHero;
-  const navLinks = variant === "fotos"
-    ? NAV_LINKS
-        .filter((link) => link.id !== "studio")
-        .map((link) => link.id === "work" ? { ...link, id: "ai-photos-gallery", label: "Fotos IA", href: "#ai-photos-gallery" } : link)
-    : NAV_LINKS;
+  const navLinks = NAV_LINKS
+    .filter((link) => link.id !== "studio")
+    .map((link) => variant === "fotos" && link.id === "work" ? { ...link, id: "ai-photos-gallery", label: "Fotos IA", href: "#ai-photos-gallery" } : link);
 
   const handleNavigate = (id: string) => {
     setOpen(false);
@@ -146,7 +144,7 @@ export default function Header({ isServicePage, siteLabel = "Agencia Criare", va
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] to-[#a855f7] px-4 py-2.5 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.02] xl:inline-flex"
+                className={`hidden items-center gap-2 rounded-full px-4 py-2.5 text-xs font-bold text-white transition-transform hover:scale-[1.02] xl:inline-flex ${variant === "fotos" ? "bg-gradient-to-r from-blue-600 via-sky-500 to-blue-700 shadow-[0_8px_24px_rgba(37,99,235,0.45)]" : "bg-gradient-to-r from-[#6d28d9] to-[#a855f7] shadow-brand"}`}
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp

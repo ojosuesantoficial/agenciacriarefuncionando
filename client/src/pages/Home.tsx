@@ -10,7 +10,6 @@ import ReviewModal from "@/components/ReviewModal";
 import Reviews from "@/components/Reviews";
 import Services from "@/components/Services";
 import StudioSpace from "@/components/StudioSpace";
-import Team from "@/components/Team";
 import TechMarquee from "@/components/TechMarquee";
 import type { AIStyle } from "@/data/aiStyles";
 import { SERVICES, type Project, type Review, type Service } from "@/data/site";
@@ -70,7 +69,6 @@ export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
         </div>
       </section>}
       <Reviews newReviews={newReviews} onLeaveReview={() => setReviewOpen(true)} />
-      {!isFotos && <Team />}
       <StudioSpace />
       <Referral />
       <FAQ />

@@ -37,12 +37,12 @@ export function Logo({
       <LogoMark className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10" />
       <span className="flex flex-col items-start leading-tight">
         <span className="flex items-center gap-1 whitespace-nowrap text-[15px] sm:text-base">
-          <span className="bg-gradient-to-r from-[#a855f7] to-[#6d28d9] bg-clip-text font-extrabold tracking-tight text-transparent">
+          <span className="brand-name-agencia bg-gradient-to-r from-[#a855f7] to-[#6d28d9] bg-clip-text font-extrabold tracking-tight text-transparent">
             Agencia
           </span>
           <span
             className={`font-bold tracking-tight transition-colors ${
-              theme === "dark" ? "text-white" : "text-[#0e0e0e]"
+                    `brand-name-criare ${theme === "dark" ? "text-white" : "text-[#0e0e0e]"}`
             }`}
           >
             Criare
