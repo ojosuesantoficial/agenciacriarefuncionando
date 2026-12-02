@@ -13,17 +13,20 @@ import StudioSpace from "@/components/StudioSpace";
 import Team from "@/components/Team";
 import TechMarquee from "@/components/TechMarquee";
 import type { AIStyle } from "@/data/aiStyles";
-import type { Project, Review, Service } from "@/data/site";
+import { SERVICES, type Project, type Review, type Service } from "@/data/site";
 
 interface HomeProps {
   onOpenService: (service: Service) => void;
+  variant?: "sites" | "fotos";
 }
 
-export default function Home({ onOpenService }: HomeProps) {
+export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
   const [project, setProject] = useState<Project | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [newReviews, setNewReviews] = useState<Review[]>([]);
   const [preset, setPreset] = useState<{ service?: string; token?: string; style?: string; key: number }>({ key: 0 });
+  const isFotos = variant === "fotos";
+  const visibleServices = isFotos ? SERVICES.filter((service) => ["srv-ai-photos", "srv-3d-videos"].includes(service.id)) : SERVICES.filter((service) => service.id === "srv-3d-sites");
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -40,19 +43,20 @@ export default function Home({ onOpenService }: HomeProps) {
   };
 
   return (
-    <main>
+    <main className={isFotos ? "site-fotosia" : "site-sites3d"}>
       <Hero
+        variant={variant}
         onStartProject={() => scrollTo("contact")}
-        onViewPortfolio={() => scrollTo("work")}
+        onViewPortfolio={() => scrollTo(isFotos ? "ai-photos-gallery" : "work")}
       />
-      <TechMarquee />
-      <Services onOpenService={onOpenService} onRequestQuote={(title) => requestQuote(title)} />
-      <Portfolio onOpenProject={setProject} />
-      <section id="ai-photos-gallery" className="relative overflow-hidden border-t border-neutral-200/80 bg-[#fbfbfe] px-4 py-10 text-[#0e0e0e] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
-        <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[300px] w-[340px] -translate-x-1/2 bg-gradient-to-b from-purple-100/50 via-violet-50/30 to-transparent blur-[100px] sm:h-[400px] sm:w-[600px] md:w-[900px]" />
+      {!isFotos && <TechMarquee />}
+      <Services services={visibleServices} variant={variant} onOpenService={onOpenService} onRequestQuote={(title) => requestQuote(title)} />
+      {!isFotos && <Portfolio onOpenProject={setProject} />}
+      {isFotos && <section id="ai-photos-gallery" className="relative overflow-hidden border-t border-neutral-200/80 bg-[#fbfbfe] px-4 py-10 text-[#0e0e0e] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[300px] w-[340px] -translate-x-1/2 bg-gradient-to-b from-blue-100/60 via-sky-50/40 to-transparent blur-[100px] sm:h-[400px] sm:w-[600px] md:w-[900px]" />
         <div className="mx-auto max-w-7xl xl:max-w-[1400px]">
           <div className="max-w-3xl">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9] sm:text-xs">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-700 sm:text-xs">
               <span>Direção Visual com IA</span>
             </div>
             <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0e0e0e] xs:text-3xl sm:text-4xl md:text-5xl">
@@ -64,7 +68,7 @@ export default function Home({ onOpenService }: HomeProps) {
           </div>
           <AIStyleGallery onSelectStyle={selectAIStyle} />
         </div>
-      </section>
+      </section>}
       <Reviews newReviews={newReviews} onLeaveReview={() => setReviewOpen(true)} />
       <Team />
       <StudioSpace />

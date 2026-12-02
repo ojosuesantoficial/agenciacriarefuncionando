@@ -1,4 +1,4 @@
-import { ArrowUpRight, Camera, Code2, Sparkles, TrendingUp } from "lucide-react";
+import { ArrowUpRight, Camera, Code2, Rocket, Sparkles } from "lucide-react";
 
 const serviceCards = [
   {
@@ -6,30 +6,27 @@ const serviceCards = [
     eyebrow: "01 · Experiências Digitais",
     title: "Criamos Sites 3D Motion para você",
     description: "Experiências digitais imersivas que transformam sua marca em uma presença memorável na web.",
-    image: "/images/showcases/velora.webp",
+    image: "/manus-storage/public/async-images/KjoG6Aud4gOyMD7ikLXWbD/image-1.webp",
     icon: Code2,
-    className: "md:col-span-2",
-    imageClassName: "aspect-[16/8]",
+    theme: "purple",
   },
   {
     href: "/fotosia",
     eyebrow: "02 · Direção Visual",
     title: "Criamos fotos ultrarrealistas com IA",
     description: "Imagens de alto impacto para apresentar seus produtos, sua marca e suas campanhas.",
-    image: "/images/ai-styles/000-bal-es-dourados-a841819e.jpeg",
+    image: "/manus-storage/public/async-images/KjoG6Aud4gOyMD7ikLXWbD/image-2.webp",
     icon: Camera,
-    className: "md:col-span-1",
-    imageClassName: "aspect-[4/3]",
+    theme: "blue",
   },
   {
-    href: "/trafegopago",
+    href: "https://wa.me/5541991278579?text=Ol%C3%A1!%20Estou%20no%20site%20da%20AgenciaCriare%20e%20gostaria%20de%20fazer%20mais%20vendas%20e%20trazer%20mais%20clientes%20para%20meu%20negocio%20com%20o%20*Tr%C3%A1fego%20Pago*%20de%20voc%C3%AAs.%20%20Pode%20me%20ajudar%3F",
     eyebrow: "03 · Performance",
     title: "Escalamos seu negócio com tráfego pago",
     description: "Estratégia, criativos e mídia inteligente para transformar atenção em oportunidades reais.",
-    image: "/images/showcases/social-design.jpg",
-    icon: TrendingUp,
-    className: "md:col-span-1",
-    imageClassName: "aspect-[4/3]",
+    image: "/manus-storage/public/async-images/KjoG6Aud4gOyMD7ikLXWbD/image-3.webp",
+    icon: Rocket,
+    theme: "red",
   },
 ];
 
@@ -79,29 +76,32 @@ export default function EcosystemHome() {
             <span className="hidden text-right text-xs text-neutral-500 sm:block">Três frentes. Uma visão para o seu negócio.</span>
           </div>
 
-          <div className="grid gap-4 md:grid-cols-4">
-            {serviceCards.map(({ href, eyebrow, title, description, image, icon: Icon, className, imageClassName }) => (
+          <div className="mx-auto grid max-w-[700px] grid-cols-1 gap-4">
+            {serviceCards.map(({ href, eyebrow, title, description, image, icon: Icon, theme }) => (
               <a
                 key={href}
                 href={href}
-                className={`group relative overflow-hidden rounded-[1.5rem] border border-[#c7c9d1] bg-white p-2 shadow-[0_16px_50px_rgba(31,20,55,0.08)] transition duration-300 hover:-translate-y-1 hover:border-[#6d28d9] hover:shadow-[0_22px_60px_rgba(109,40,217,0.17)] ${className}`}
+                target={href.startsWith("http") ? "_blank" : undefined}
+                rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                className={`group relative min-h-[300px] overflow-hidden rounded-[1.5rem] border shadow-[0_16px_50px_rgba(31,20,55,0.08)] transition duration-300 hover:-translate-y-1 ${theme === "purple" ? "border-violet-300 bg-violet-950 hover:border-violet-500" : theme === "blue" ? "border-blue-300 bg-blue-300 hover:border-blue-500" : "border-red-300 bg-red-950 hover:border-red-500"}`}
               >
-                <div className={`relative overflow-hidden rounded-[1.1rem] bg-[#eeeaf8] ${imageClassName}`}>
-                  <img src={image} alt={title} className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#18121f]/75 via-transparent to-transparent" />
-                  <span className="absolute left-4 top-4 flex h-9 w-9 items-center justify-center rounded-full border border-white/40 bg-white/20 text-white backdrop-blur-md">
-                    <Icon className="h-4 w-4" />
+                <img src={image} alt={title} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
+                <div className={`absolute inset-0 ${theme === "purple" ? "bg-gradient-to-r from-violet-950/85 via-violet-900/35 to-transparent" : theme === "blue" ? "bg-gradient-to-r from-blue-700/65 via-sky-500/25 to-white/30" : "bg-gradient-to-r from-red-950/90 via-red-800/35 to-transparent"}`} />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="relative flex min-h-[300px] flex-col justify-between p-5 text-left sm:p-7">
+                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur-md">
+                    <Icon className="h-5 w-5" />
                   </span>
-                  <span className="absolute bottom-4 left-4 right-4 text-left font-display text-lg font-extrabold leading-tight text-white sm:text-xl">{title}</span>
-                </div>
-                <div className="flex items-start justify-between gap-4 px-3 pb-2 pt-4 text-left sm:px-4 sm:pb-3">
-                  <div>
-                    <p className="text-[9px] font-bold uppercase tracking-[0.16em] text-[#6d28d9]">{eyebrow}</p>
-                    <p className="mt-2 max-w-lg text-xs leading-relaxed text-neutral-600 sm:text-sm">{description}</p>
+                  <div className="max-w-xl">
+                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-purple-200">{eyebrow}</p>
+                    <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight text-white drop-shadow-md sm:text-3xl">{title}</h3>
+                    <div className="mt-3 flex items-end justify-between gap-4">
+                      <p className="max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm">{description}</p>
+                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white transition group-hover:border-white group-hover:bg-white group-hover:text-[#6d28d9]">
+                        <ArrowUpRight className="h-4 w-4" />
+                      </span>
+                    </div>
                   </div>
-                  <span className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-[#c7c9d1] text-[#6d28d9] transition group-hover:border-[#6d28d9] group-hover:bg-[#6d28d9] group-hover:text-white">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
                 </div>
               </a>
             ))}

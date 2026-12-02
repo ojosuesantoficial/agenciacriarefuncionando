@@ -2,6 +2,8 @@ import {
   ArrowRight,
   ArrowUpRight,
   Box,
+  Camera,
+  Clapperboard,
   Cloud,
   Film,
   Globe,
@@ -43,6 +45,13 @@ const SHORT_NAMES: Record<string, string> = {
 
 const DEFAULT_SERVICE_META = { icon: Sparkles, color: "text-purple-300", bg: "bg-purple-500/15 border-purple-400/30" };
 
+const serviceMeta = (id: string, isFotos: boolean) => {
+  if (!isFotos) return SERVICE_ICONS[id] ?? DEFAULT_SERVICE_META;
+  return id === "srv-ai-photos"
+    ? { icon: Camera, color: "text-[#b9dcf5]", bg: "bg-[#315f8d]/90 border-[#8bb9d8]/70" }
+    : { icon: Clapperboard, color: "text-[#d3eafb]", bg: "bg-[#264f78]/90 border-[#79a8ce]/70" };
+};
+
 const HIGHLIGHTS = [
   { title: "Nota Lighthouse 95+", text: "Core Web Vitals ultrarrápidos" },
   { title: "60 FPS de Renderização", text: "WebGL acelerado por GPU" },
@@ -53,9 +62,11 @@ const HIGHLIGHTS = [
 interface HeroProps {
   onStartProject: () => void;
   onViewPortfolio: () => void;
+  variant?: "sites" | "fotos";
 }
 
-export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
+export default function Hero({ onStartProject, onViewPortfolio, variant = "sites" }: HeroProps) {
+  const isFotos = variant === "fotos";
   const scrollToService = (id: string) => {
     const el = document.getElementById(`service-card-${id}`);
     el?.scrollIntoView({ behavior: "smooth", block: "center" });
@@ -82,17 +93,17 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
           <source src="/media/usman-hero-original.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-neutral-950/18" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(58,16,94,0.32)_0%,rgba(7,16,33,0.38)_45%,rgba(5,5,5,0.58)_100%)]" />
+        <div className={isFotos ? "absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(14,116,214,0.35)_0%,rgba(7,35,70,0.42)_45%,rgba(5,12,24,0.62)_100%)]" : "absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(58,16,94,0.32)_0%,rgba(7,16,33,0.38)_45%,rgba(5,5,5,0.58)_100%)]"} />
         <div className="absolute inset-0 grid-lines opacity-35" />
-        <div className="animate-float-slow absolute -right-40 top-[-10%] h-[620px] w-[620px] rounded-full bg-[#a855f7]/25 blur-[130px]" />
-        <div className="animate-float-slow absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full bg-[#6d28d9]/30 blur-[140px] [animation-delay:-3s]" />
-        <div className="absolute bottom-[-20%] left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#a855f7]/15 blur-[150px]" />
+        <div className={`animate-float-slow absolute -right-40 top-[-10%] h-[620px] w-[620px] rounded-full blur-[130px] ${isFotos ? "bg-blue-500/25" : "bg-[#a855f7]/25"}`} />
+        <div className={`animate-float-slow absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full blur-[140px] [animation-delay:-3s] ${isFotos ? "bg-sky-600/30" : "bg-[#6d28d9]/30"}`} />
+        <div className={`absolute bottom-[-20%] left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full blur-[150px] ${isFotos ? "bg-blue-400/15" : "bg-[#a855f7]/15"}`} />
         <svg className="absolute inset-0 h-full w-full opacity-[0.5]" preserveAspectRatio="none" viewBox="0 0 1440 900">
           <defs>
             <linearGradient id="hero-ribbon" x1="0" x2="1">
               <stop offset="0%" stopColor="#a855f7" stopOpacity="0" />
-              <stop offset="45%" stopColor="#c084fc" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#6d28d9" stopOpacity="0" />
+              <stop offset="45%" stopColor={isFotos ? "#93c5fd" : "#c084fc"} stopOpacity="0.55" />
+              <stop offset="100%" stopColor={isFotos ? "#2563eb" : "#6d28d9"} stopOpacity="0" />
             </linearGradient>
           </defs>
           <path d="M-100 640 C 320 430, 640 760, 1000 520 S 1500 300, 1600 360" fill="none" stroke="url(#hero-ribbon)" strokeWidth="1.4" />
@@ -111,11 +122,11 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             >
               <span className="relative flex h-2 w-2">
                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-purple-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#a855f7]" />
+                <span className={`relative inline-flex h-2 w-2 rounded-full ${isFotos ? "bg-blue-400" : "bg-[#a855f7]"}`} />
               </span>
-              <span className="font-semibold tracking-wide text-white">Agencia Criare</span>
+              <span className="font-semibold tracking-wide text-white">Agencia Criare / {isFotos ? "Fotos IA" : "Sites"}</span>
               <span className="text-white/40">•</span>
-              <span className="font-medium text-purple-300">Estúdio Digital &amp; Criativo</span>
+              <span className={`font-medium ${isFotos ? "text-blue-300" : "text-purple-300"}`}>Estúdio Digital &amp; Criativo</span>
             </div>
           </div>
 
@@ -123,14 +134,14 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             id="hero-main-heading"
             className="max-w-xl text-center font-display text-2xl font-extrabold leading-[1.22] tracking-tight text-white drop-shadow-[0_2px_12px_rgba(0,0,0,0.85)] xs:text-3xl xs:leading-[1.2] sm:text-4xl sm:leading-[1.16] lg:max-w-4xl lg:text-left lg:text-[40px] xl:max-w-5xl xl:text-[50px] 2xl:text-[54px]"
           >
-            Transformando idéias
+            {isFotos ? "Fotos que valorizam sua marca" : "Transformando idéias"}
           </h1>
 
           <p
             id="hero-subheading-text"
             className="mt-5 max-w-lg px-1 text-center text-xs font-normal leading-relaxed text-white drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] xs:mt-6 xs:px-0 xs:text-sm sm:mt-3.5 sm:max-w-xl sm:text-base md:mt-4.5 lg:mt-5 lg:max-w-4xl lg:text-left lg:text-[16px] xl:max-w-5xl xl:text-[17px]"
           >
-            Trazendo soluções para seu negócio &amp; Transformando sua imagem em outro nivel
+            {isFotos ? "Fotos Ultrarealistas IA & Vídeos 3D Motion para sua comunicação." : "Sites 3D Motion para transformar sua marca em uma experiência digital memorável."}
           </p>
 
           <div
@@ -152,7 +163,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
               className="flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-black/60 px-5 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-black/80 active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
             >
               <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-purple-300 xs:h-4 xs:w-4" />
-              <span className="whitespace-nowrap">Ver Portfólio</span>
+              <span className="whitespace-nowrap">{isFotos ? "Ver Fotos IA" : "Ver Portfólio"}</span>
             </button>
           </div>
 
@@ -182,8 +193,8 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
           >
             <div className="relative hidden items-center gap-2 rounded-full border border-white/20 bg-black/75 px-3 py-2 shadow-xl backdrop-blur-xl xl:gap-2.5 xl:px-4 lg:flex">
               <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#a855f7]/70 to-transparent" />
-              {SERVICES.map((service) => {
-                const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
+              {SERVICES.filter((service) => isFotos ? ["srv-ai-photos", "srv-3d-videos"].includes(service.id) : service.id === "srv-3d-sites").map((service) => {
+                const meta = serviceMeta(service.id, isFotos);
                 const Icon = meta.icon;
                 return (
                   <a
@@ -210,8 +221,8 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             <div className="relative mb-4 w-full max-w-2xl overflow-hidden rounded-xl border border-white/20 bg-black/70 p-2.5 shadow-lg backdrop-blur-xl xs:mb-5 xs:p-3 sm:mb-0 sm:p-2.5 md:p-3 lg:hidden">
               <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#a855f7]/60 to-transparent" />
               <div className="mb-2.5 flex items-center justify-center gap-1.5 xs:gap-2 xs:mb-3 sm:mb-2 md:gap-2.5">
-                {SERVICES.slice(0, 4).map((service) => {
-                  const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
+                {SERVICES.filter((service) => isFotos ? ["srv-ai-photos", "srv-3d-videos"].includes(service.id) : service.id === "srv-3d-sites").slice(0, 1).map((service) => {
+                  const meta = serviceMeta(service.id, isFotos);
                   const Icon = meta.icon;
                   return (
                     <a
@@ -234,8 +245,8 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
                 })}
               </div>
               <div className="mx-auto flex max-w-md items-center justify-center gap-1.5 xs:gap-2 sm:max-w-lg">
-                {SERVICES.slice(4).map((service) => {
-                  const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
+                {SERVICES.filter((service) => isFotos ? ["srv-ai-photos", "srv-3d-videos"].includes(service.id) : service.id === "srv-3d-sites").slice(1).map((service) => {
+                  const meta = serviceMeta(service.id, isFotos);
                   const Icon = meta.icon;
                   return (
                     <a

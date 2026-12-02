@@ -5,11 +5,13 @@ import { NAV_LINKS, whatsappLink } from "@/data/site";
 
 interface HeaderProps {
   isServicePage: boolean;
+  siteLabel?: string;
+  variant?: "sites" | "fotos";
   onNavigate: (sectionId: string) => void;
   onHome: () => void;
 }
 
-export default function Header({ isServicePage, onNavigate, onHome }: HeaderProps) {
+export default function Header({ isServicePage, siteLabel = "Agencia Criare", variant = "sites", onNavigate, onHome }: HeaderProps) {
   const [overHero, setOverHero] = useState(true);
   const [active, setActive] = useState<string>("");
   const [open, setOpen] = useState(false);
@@ -54,6 +56,9 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
   }, [open]);
 
   const dark = !isServicePage && overHero;
+  const navLinks = variant === "fotos"
+    ? NAV_LINKS.map((link) => link.id === "work" ? { ...link, id: "ai-photos-gallery", label: "Fotos IA", href: "#ai-photos-gallery" } : link)
+    : NAV_LINKS;
 
   const handleNavigate = (id: string) => {
     setOpen(false);
@@ -83,17 +88,22 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                 : "border-neutral-200/80 bg-white/85 shadow-[0_6px_24px_rgba(14,14,14,0.06)] backdrop-blur-xl"
             }`}
           >
-            <Logo
-              theme={dark ? "dark" : "light"}
-              onClick={() => {
-                setOpen(false);
-                if (isServicePage) onHome();
-                else window.scrollTo({ top: 0, behavior: "smooth" });
-              }}
-            />
+            <div className="flex min-w-0 items-center gap-2.5">
+              <Logo
+                theme={dark ? "dark" : "light"}
+                onClick={() => {
+                  setOpen(false);
+                  if (isServicePage) onHome();
+                  else window.scrollTo({ top: 0, behavior: "smooth" });
+                }}
+              />
+              <span className={`hidden w-[108px] shrink-0 whitespace-normal border-l pl-2.5 text-[9px] font-bold leading-tight tracking-wide sm:inline ${dark ? "border-white/20 text-white/80" : "border-neutral-200 text-neutral-600"}`}>
+                {siteLabel}
+              </span>
+            </div>
 
             <div className="hidden items-center gap-1 lg:flex xl:gap-2">
-              {NAV_LINKS.map((link) => {
+              {navLinks.map((link) => {
                 const isActive = active === link.id;
                 return (
                   <a
@@ -174,7 +184,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
           }`}
         >
           <div className="flex flex-col">
-            {NAV_LINKS.map((link, index) => (
+            {navLinks.map((link, index) => (
               <button
                 key={link.id}
                 type="button"

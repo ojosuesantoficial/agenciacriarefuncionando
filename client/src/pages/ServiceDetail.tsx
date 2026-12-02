@@ -24,6 +24,7 @@ import type { AIStyle } from "@/data/aiStyles";
 
 interface ServiceDetailProps {
   service: Service;
+  availableServices?: Service[];
   onBack: () => void;
   onOpenService: (service: Service) => void;
   onOpenProject: (project: Project) => void;
@@ -40,6 +41,7 @@ const PROCESS = [
 
 export default function ServiceDetail({
   service,
+  availableServices = SERVICES,
   onBack,
   onOpenService,
   onOpenProject,
@@ -55,9 +57,9 @@ export default function ServiceDetail({
     window.scrollTo({ top: 0, behavior: "auto" });
   }, [service.id]);
 
-  const index = SERVICES.findIndex((item) => item.id === service.id);
-  const prev = SERVICES[(index - 1 + SERVICES.length) % SERVICES.length];
-  const next = SERVICES[(index + 1) % SERVICES.length];
+  const index = availableServices.findIndex((item) => item.id === service.id);
+  const prev = availableServices[(index - 1 + availableServices.length) % availableServices.length];
+  const next = availableServices[(index + 1) % availableServices.length];
 
   const is3D = service.id === "srv-3d-sites";
   const isAIPhotos = service.id === "srv-ai-photos";
@@ -141,20 +143,24 @@ export default function ServiceDetail({
               {copied ? <CheckCircle2 className="h-3.5 w-3.5 text-green-600" /> : <Share2 className="h-3.5 w-3.5" />}
               {copied ? "Copiado" : "Compartilhar"}
             </button>
-            <button
-              type="button"
-              onClick={() => onOpenService(prev)}
-              className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#6d28d9] sm:inline-flex"
-            >
-              Anterior: {prev.title}
-            </button>
-            <button
-              type="button"
-              onClick={() => onOpenService(next)}
-              className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#6d28d9] sm:inline-flex"
-            >
-              Próximo: {next.title}
-            </button>
+            {availableServices.length > 1 && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => onOpenService(prev)}
+                  className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#6d28d9] sm:inline-flex"
+                >
+                  Anterior: {prev.title}
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onOpenService(next)}
+                  className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#6d28d9] sm:inline-flex"
+                >
+                  Próximo: {next.title}
+                </button>
+              </>
+            )}
           </div>
         </div>
 

@@ -1,6 +1,8 @@
 import {
   ArrowRight,
   Box,
+  Camera,
+  Clapperboard,
   Cloud,
   CreditCard,
   Film,
@@ -11,7 +13,7 @@ import {
   ShoppingBag,
   Sparkles,
 } from "lucide-react";
-import { MILESTONES, SERVICES, type Service } from "@/data/site";
+import { MILESTONES, type Service } from "@/data/site";
 import { useReveal } from "@/hooks/useReveal";
 
 const ICONS: Record<string, typeof Globe> = {
@@ -25,12 +27,15 @@ const ICONS: Record<string, typeof Globe> = {
 };
 
 interface ServicesProps {
+  services: Service[];
+  variant?: "sites" | "fotos";
   onOpenService: (service: Service) => void;
   onRequestQuote: (serviceTitle: string) => void;
 }
 
-export default function Services({ onOpenService, onRequestQuote }: ServicesProps) {
+export default function Services({ services, variant = "sites", onOpenService, onRequestQuote }: ServicesProps) {
   const reveal = useReveal<HTMLDivElement>();
+  const isFotos = variant === "fotos";
 
   return (
     <section
@@ -41,19 +46,31 @@ export default function Services({ onOpenService, onRequestQuote }: ServicesProp
         <div className="mb-6 flex flex-col items-center text-center sm:mb-10">
           <div className="mb-2.5 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[10px] font-semibold text-[#6d28d9] sm:mb-3 sm:text-xs">
             <Sparkles className="h-3 w-3 sm:h-3.5 sm:w-3.5" />
-            <span>Capacidades &amp; Engenharia Multi-Stack</span>
+            <span>{isFotos ? "Fotos & Vídeos de Alta Conversão" : "Sites 3D Motion"}</span>
           </div>
           <h2 className="max-w-3xl font-display text-2xl font-extrabold leading-[1.2] tracking-tight text-[#0e0e0e] xs:text-3xl sm:text-4xl sm:leading-tight md:text-5xl">
             Veja Nossos Serviços
           </h2>
           <p className="mt-2 max-w-3xl text-xs text-neutral-600 sm:mt-4 sm:text-base lg:text-lg">
-            Te ajudamos a alavancar seu negócio vendendo mais, com Videos 3D Animados, Fotos Profissionais Feitas com IA & Sites 3D Animados Motions para seu negócio lucrar muito.
+            {isFotos ? "Fotos Ultrarealistas IA & Vídeos 3D Motion para destacar sua marca." : "Criamos Sites 3D Motion imersivos para seu negócio vender mais."}
           </p>
         </div>
 
         <div className="grid grid-cols-1 items-stretch gap-3 sm:grid-cols-2 sm:gap-6 lg:grid-cols-3">
-          {SERVICES.map((service) => {
-            const Icon = ICONS[service.icon] ?? Globe;
+          {services.map((service) => {
+            const Icon = service.id === "srv-ai-photos" ? Camera : service.id === "srv-3d-videos" ? Clapperboard : ICONS[service.icon] ?? Globe;
+            const iconBoxClass = isFotos
+              ? service.id === "srv-ai-photos"
+                ? "bg-[#3d78a8] shadow-[0_8px_20px_rgba(61,120,168,0.3)]"
+                : "bg-[#315f8d] shadow-[0_8px_20px_rgba(49,95,141,0.3)]"
+              : "bg-gradient-to-tr from-[#6d28d9] to-[#a855f7] shadow-md shadow-purple-600/25";
+            const displayTitle = service.id === "srv-3d-sites"
+              ? "Sites 3D Motion"
+              : service.id === "srv-ai-photos"
+                ? "Fotos Ultrarealistas IA"
+                : service.id === "srv-3d-videos"
+                  ? "Vídeos 3D Motion"
+                  : service.title;
             return (
               <div
                 key={service.id}
@@ -65,7 +82,7 @@ export default function Services({ onOpenService, onRequestQuote }: ServicesProp
                 <div className="p-3 sm:p-4">
                   <div className="mb-2.5 flex items-start justify-between gap-2">
                     <div className="flex min-w-0 items-center gap-2.5 sm:gap-3">
-                      <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-gradient-to-tr from-[#6d28d9] to-[#a855f7] text-white shadow-md shadow-purple-600/25 transition-transform group-hover:scale-105 sm:h-11 sm:w-11">
+                      <div className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-xl text-white transition-transform group-hover:scale-105 sm:h-11 sm:w-11 ${iconBoxClass}`}>
                         <Icon className="h-5 w-5 text-white" />
                       </div>
                       <div className="min-w-0">
@@ -78,7 +95,7 @@ export default function Services({ onOpenService, onRequestQuote }: ServicesProp
                           </span>
                         </div>
                         <h3 className="truncate font-display text-xs font-bold text-[#0e0e0e] transition-colors group-hover:text-[#6d28d9] sm:text-sm">
-                          {service.title}
+                          {displayTitle}
                         </h3>
                       </div>
                     </div>
@@ -132,7 +149,7 @@ export default function Services({ onOpenService, onRequestQuote }: ServicesProp
                     id={`btn-request-${service.id}`}
                     onClick={(event) => {
                       event.stopPropagation();
-                      onRequestQuote(service.title);
+                      onRequestQuote(displayTitle);
                     }}
                     className="z-10 inline-flex items-center gap-1 rounded-lg bg-[#6d28d9] px-2 py-0.5 text-[10px] font-semibold text-white shadow-xs transition-all hover:bg-[#a855f7] sm:px-2.5 sm:py-1 sm:text-[11px]"
                   >

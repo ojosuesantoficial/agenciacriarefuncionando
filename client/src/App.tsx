@@ -21,12 +21,16 @@ function getTokenFromUrl() {
   return new URLSearchParams(window.location.search).get("token") ?? undefined;
 }
 
-function ServicePage({ id }: { id: string }) {
+type SiteVariant = "sites" | "fotos";
+
+function ServicePage({ id, variant }: { id: string; variant: SiteVariant }) {
   const [, navigate] = useLocation();
   const [project, setProject] = useState<Project | null>(null);
   const [presetToken] = useState<string | undefined>(getTokenFromUrl);
 
-  const service = SERVICES.find((item) => item.id === id);
+  const allowedIds = variant === "fotos" ? ["srv-ai-photos", "srv-3d-videos"] : ["srv-3d-sites"];
+  const availableServices = SERVICES.filter((item) => allowedIds.includes(item.id));
+  const service = SERVICES.find((item) => item.id === id && allowedIds.includes(item.id));
 
   if (!service) return <NotFound />;
 
@@ -34,14 +38,16 @@ function ServicePage({ id }: { id: string }) {
     <>
       <ServiceDetail
         service={service}
+        availableServices={availableServices}
         onBack={() => {
-          navigate("/sites3d");
+          navigate(variant === "fotos" ? "/fotosia" : "/sites3d");
           window.setTimeout(() => {
             document.getElementById("services")?.scrollIntoView({ behavior: "smooth", block: "start" });
           }, 120);
         }}
         onOpenService={(next: Service) => {
-          navigate(`/servico/${next.id}`);
+          if (!allowedIds.includes(next.id)) return;
+          navigate(`/servico/${next.id}?site=${variant}`);
           window.scrollTo({ top: 0, behavior: "auto" });
         }}
         onOpenProject={setProject}
@@ -61,13 +67,13 @@ function ServicePage({ id }: { id: string }) {
   );
 }
 
-function Layout({ children, isServicePage }: { children: React.ReactNode; isServicePage: boolean }) {
+function Layout({ children, isServicePage, variant = "sites" }: { children: React.ReactNode; isServicePage: boolean; variant?: SiteVariant }) {
   const [, navigate] = useLocation();
 
   const handleNavigate = useCallback(
     (sectionId: string) => {
       if (isServicePage) {
-        navigate("/sites3d");
+        navigate(variant === "fotos" ? "/fotosia" : "/sites3d");
         window.setTimeout(() => {
           document.getElementById(sectionId)?.scrollIntoView({ behavior: "smooth", block: "start" });
         }, 120);
@@ -79,28 +85,29 @@ function Layout({ children, isServicePage }: { children: React.ReactNode; isServ
   );
 
   const goHome = useCallback(() => {
-    navigate("/sites3d");
+    navigate(variant === "fotos" ? "/fotosia" : "/sites3d");
     window.scrollTo({ top: 0, behavior: "smooth" });
-  }, [navigate]);
+  }, [navigate, variant]);
 
   return (
-    <>
-      <Header isServicePage={isServicePage} onNavigate={handleNavigate} onHome={goHome} />
+    <div className={variant === "fotos" ? "site-fotosia" : "site-sites3d"}>
+      <Header isServicePage={isServicePage} variant={variant} siteLabel={variant === "fotos" ? "Agencia Criare / Fotos IA" : "Agencia Criare / Sites"} onNavigate={handleNavigate} onHome={goHome} />
       {children}
       <Footer />
       <WhatsAppFab />
-    </>
+    </div>
   );
 }
 
-function HomePage() {
+function HomePage({ variant = "sites" }: { variant?: SiteVariant }) {
   const [, navigate] = useLocation();
 
   return (
-    <Layout isServicePage={false}>
+    <Layout isServicePage={false} variant={variant}>
       <Home
+        variant={variant}
         onOpenService={(service) => {
-          navigate(`/servico/${service.id}`);
+          navigate(`/servico/${service.id}?site=${variant}`);
           window.scrollTo({ top: 0, behavior: "auto" });
         }}
       />
@@ -135,9 +142,11 @@ function TrafegoPagoRoute() {
 }
 
 function ServiceRoute({ params }: { params: { id: string } }) {
+  const query = typeof window !== "undefined" ? new URLSearchParams(window.location.search) : null;
+  const variant: SiteVariant = query?.get("site") === "fotos" ? "fotos" : "sites";
   return (
-    <Layout isServicePage>
-      <ServicePage id={params.id} />
+    <Layout isServicePage variant={variant}>
+      <ServicePage id={params.id} variant={variant} />
     </Layout>
   );
 }
@@ -166,8 +175,8 @@ function App() {
           <Toaster />
           <Switch>
             <Route path="/" component={EcosystemRoute} />
-            <Route path="/sites3d" component={HomePage} />
-            <Route path="/fotosia" component={FotosIARoute} />
+            <Route path="/sites3d" component={() => <HomePage variant="sites" />} />
+            <Route path="/fotosia" component={() => <HomePage variant="fotos" />} />
             <Route path="/trafegopago" component={TrafegoPagoRoute} />
             <Route path="/demo/prompt/:slug" component={PromptDemoRoute} />
             <Route path="/demo/:slug" component={DemoRoute} />
