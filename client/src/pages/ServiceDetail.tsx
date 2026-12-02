@@ -64,7 +64,7 @@ export default function ServiceDetail({
     [service.title],
   );
 
-  const is3D = service.id === "srv-2";
+  const is3D = service.id === "srv-3d-sites";
   const isAIPhotos = service.id === "srv-ai-photos";
   const buildCards = is3D
     ? THREE_D_TYPES.map((type) => ({
