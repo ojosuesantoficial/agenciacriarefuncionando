@@ -1,35 +1,17 @@
-import { ArrowUpRight, Camera, Code2, Rocket, Sparkles } from "lucide-react";
+import { ArrowUpRight, Sparkles } from "lucide-react";
 
 const serviceCards = [
   {
     href: "/sites3d",
-    eyebrow: "01 · Experiências Digitais",
-    title: "Criamos Sites 3D Motion para você",
-    description: "Experiências digitais imersivas que transformam sua marca em uma presença memorável na web.",
-    image: "/images/banners/user/photo-1.jpg",
-    icon: Code2,
-    theme: "purple",
-    imagePosition: "50% 20%",
+    image: "/images/banners/sites/site-1.png",
   },
   {
     href: "/fotosia",
-    eyebrow: "02 · Direção Visual",
-    title: "Criamos fotos ultrarrealistas com IA",
-    description: "Imagens de alto impacto para apresentar seus produtos, sua marca e suas campanhas.",
-    image: "/images/banners/user/photo-2.jpg",
-    icon: Camera,
-    theme: "blue",
-    imagePosition: "50% 35%",
+    image: "/images/banners/sites/site-2.png",
   },
   {
     href: "https://wa.me/5541991278579?text=Ol%C3%A1!%20Estou%20no%20site%20da%20AgenciaCriare%20e%20gostaria%20de%20fazer%20mais%20vendas%20e%20trazer%20mais%20clientes%20para%20meu%20negocio%20com%20o%20*Tr%C3%A1fego%20Pago*%20de%20voc%C3%AAs.%20%20Pode%20me%20ajudar%3F",
-    eyebrow: "03 · Performance",
-    title: "Escalamos seu negócio com tráfego pago",
-    description: "Estratégia, criativos e mídia inteligente para transformar atenção em oportunidades reais.",
-    image: "/images/banners/user/photo-3.jpg",
-    icon: Rocket,
-    theme: "red",
-    imagePosition: "50% 48%",
+    image: "/images/banners/sites/site-3.png",
   },
 ];
 
@@ -80,32 +62,15 @@ export default function EcosystemHome() {
           </div>
 
           <div className="mx-auto grid max-w-[700px] grid-cols-1 gap-4">
-            {serviceCards.map(({ href, eyebrow, title, description, image, icon: Icon, theme, imagePosition }) => (
+            {serviceCards.map(({ href, image }) => (
               <a
                 key={href}
                 href={href}
                 target={href.startsWith("http") ? "_blank" : undefined}
                 rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                className={`group relative min-h-[300px] overflow-hidden rounded-[1.5rem] border shadow-[0_16px_50px_rgba(31,20,55,0.08)] transition duration-300 hover:-translate-y-1 ${theme === "purple" ? "border-violet-300 bg-violet-950 hover:border-violet-500" : theme === "blue" ? "border-blue-300 bg-blue-300 hover:border-blue-500" : "border-red-300 bg-red-950 hover:border-red-500"}`}
+                className="group block aspect-[1916/821] overflow-hidden rounded-[1.5rem] shadow-[0_16px_50px_rgba(31,20,55,0.08)] transition duration-300 hover:-translate-y-1"
               >
-                <img src={image} alt={title} style={{ objectPosition: imagePosition }} className="absolute inset-0 h-full w-full object-cover transition duration-700 group-hover:scale-105" />
-                <div className={`absolute inset-0 ${theme === "purple" ? "bg-gradient-to-r from-violet-950/85 via-violet-900/35 to-transparent" : theme === "blue" ? "bg-gradient-to-r from-blue-700/65 via-sky-500/25 to-white/30" : "bg-gradient-to-r from-red-950/90 via-red-800/35 to-transparent"}`} />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
-                <div className="relative flex min-h-[300px] flex-col justify-between p-5 text-left sm:p-7">
-                  <span className="flex h-10 w-10 items-center justify-center rounded-full border border-white/40 bg-white/15 text-white backdrop-blur-md">
-                    <Icon className="h-5 w-5" />
-                  </span>
-                  <div className="max-w-xl">
-                    <p className="text-[9px] font-bold uppercase tracking-[0.18em] text-purple-200">{eyebrow}</p>
-                    <h3 className="mt-2 font-display text-2xl font-extrabold leading-tight text-white drop-shadow-md sm:text-3xl">{title}</h3>
-                    <div className="mt-3 flex items-end justify-between gap-4">
-                      <p className="max-w-lg text-xs leading-relaxed text-white/80 sm:text-sm">{description}</p>
-                      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white transition group-hover:border-white group-hover:bg-white group-hover:text-[#6d28d9]">
-                        <ArrowUpRight className="h-4 w-4" />
-                      </span>
-                    </div>
-                  </div>
-                </div>
+                <img src={image} alt="Banner do serviço" className="h-full w-full object-cover transition duration-700 group-hover:scale-105" />
               </a>
             ))}
           </div>
