@@ -360,7 +360,7 @@ export default function ServiceDetail({
               </p>
             </div>
             <span className="inline-flex w-fit items-center rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#6d28d9] shadow-2xs">
-              {projects.length} de {projects.length} Projetos
+              {isAIPhotos ? "141 estilos" : `${projects.length} de ${projects.length} Projetos`}
             </span>
           </div>
 
