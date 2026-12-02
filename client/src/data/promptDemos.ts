@@ -101,7 +101,7 @@ export const PROMPT_DEMOS: PromptDemoSite[] = [
     kind: "agency",
     description: "Um estúdio de experiências com fundo líquido WebGL simulado, carrossel de projetos empilhados e marquee contínuo.",
     eyebrow: "Digital experience studio",
-    accent: "#3b82f6",
+    accent: "#8b5cf6",
     surface: "#0d0d0d",
     text: "#ffffff",
   },

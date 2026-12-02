@@ -54,7 +54,7 @@ export default function ProjectModal({ project, onClose, onRequest }: ProjectMod
           <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/85 via-neutral-950/10 to-transparent" />
           <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
             <div className="mb-2 flex flex-wrap items-center gap-1.5">
-              <span className="rounded-full bg-[#1430d8] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
+              <span className="rounded-full bg-[#6d28d9] px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-white">
                 {project.businessCategory ?? project.category}
               </span>
               <span className="rounded-full border border-white/25 bg-black/40 px-2.5 py-1 text-[10px] font-semibold text-white backdrop-blur-sm">
@@ -85,7 +85,7 @@ export default function ProjectModal({ project, onClose, onRequest }: ProjectMod
                   key={tech}
                   className="inline-flex items-center gap-1 rounded-lg border border-neutral-200 bg-neutral-50 px-2 py-1 text-[10.5px] font-semibold text-neutral-700"
                 >
-                  <Check className="h-3 w-3 text-[#1430d8]" />
+                  <Check className="h-3 w-3 text-[#6d28d9]" />
                   {tech}
                 </span>
               ))}
@@ -95,14 +95,14 @@ export default function ProjectModal({ project, onClose, onRequest }: ProjectMod
           <aside className="rounded-2xl border border-neutral-200 bg-[#fbfbfe] p-4">
             <dl className="space-y-3 text-xs">
               <div className="flex items-center gap-2">
-                <Building2 className="h-3.5 w-3.5 text-[#1430d8]" />
+                <Building2 className="h-3.5 w-3.5 text-[#6d28d9]" />
                 <div>
                   <dt className="text-[10px] uppercase tracking-wider text-neutral-500">Cliente</dt>
                   <dd className="font-semibold text-neutral-900">{project.client}</dd>
                 </div>
               </div>
               <div className="flex items-center gap-2">
-                <CalendarDays className="h-3.5 w-3.5 text-[#1430d8]" />
+                <CalendarDays className="h-3.5 w-3.5 text-[#6d28d9]" />
                 <div>
                   <dt className="text-[10px] uppercase tracking-wider text-neutral-500">Ano</dt>
                   <dd className="font-semibold text-neutral-900">{project.year}</dd>
@@ -114,7 +114,7 @@ export default function ProjectModal({ project, onClose, onRequest }: ProjectMod
               href={project.liveUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-4 py-2.5 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.02]"
+              className="mt-4 flex items-center justify-center gap-1.5 rounded-full bg-gradient-to-r from-[#6d28d9] to-[#a855f7] px-4 py-2.5 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.02]"
             >
               {ctaLabel}
               <ExternalLink className="h-3.5 w-3.5" />
@@ -126,7 +126,7 @@ export default function ProjectModal({ project, onClose, onRequest }: ProjectMod
                 onRequest(project.title);
                 onClose();
               }}
-              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-2.5 text-xs font-bold text-neutral-800 transition-colors hover:border-[#1430d8]/40 hover:text-[#1430d8]"
+              className="mt-2 flex w-full items-center justify-center gap-1.5 rounded-full border border-neutral-300 bg-white px-4 py-2.5 text-xs font-bold text-neutral-800 transition-colors hover:border-[#6d28d9]/40 hover:text-[#6d28d9]"
             >
               Quero algo assim
               <ArrowUpRight className="h-3.5 w-3.5" />

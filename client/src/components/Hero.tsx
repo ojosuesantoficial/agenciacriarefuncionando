@@ -41,7 +41,7 @@ const SHORT_NAMES: Record<string, string> = {
   "srv-7": "Suporte",
 };
 
-const DEFAULT_SERVICE_META = { icon: Sparkles, color: "text-blue-300", bg: "bg-blue-500/15 border-blue-400/30" };
+const DEFAULT_SERVICE_META = { icon: Sparkles, color: "text-purple-300", bg: "bg-purple-500/15 border-purple-400/30" };
 
 const HIGHLIGHTS = [
   { title: "Nota Lighthouse 95+", text: "Core Web Vitals ultrarrápidos" },
@@ -82,17 +82,17 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
           <source src="/media/usman-hero-original.mp4" type="video/mp4" />
         </video>
         <div className="absolute inset-0 bg-neutral-950/18" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(11,42,107,0.32)_0%,rgba(7,16,33,0.38)_45%,rgba(5,5,5,0.58)_100%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_70%_20%,rgba(58,16,94,0.32)_0%,rgba(7,16,33,0.38)_45%,rgba(5,5,5,0.58)_100%)]" />
         <div className="absolute inset-0 grid-lines opacity-35" />
-        <div className="animate-float-slow absolute -right-40 top-[-10%] h-[620px] w-[620px] rounded-full bg-[#0075f7]/25 blur-[130px]" />
-        <div className="animate-float-slow absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full bg-[#1430d8]/30 blur-[140px] [animation-delay:-3s]" />
-        <div className="absolute bottom-[-20%] left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#0075f7]/15 blur-[150px]" />
+        <div className="animate-float-slow absolute -right-40 top-[-10%] h-[620px] w-[620px] rounded-full bg-[#a855f7]/25 blur-[130px]" />
+        <div className="animate-float-slow absolute -left-32 top-1/3 h-[520px] w-[520px] rounded-full bg-[#6d28d9]/30 blur-[140px] [animation-delay:-3s]" />
+        <div className="absolute bottom-[-20%] left-1/2 h-[420px] w-[900px] -translate-x-1/2 rounded-full bg-[#a855f7]/15 blur-[150px]" />
         <svg className="absolute inset-0 h-full w-full opacity-[0.5]" preserveAspectRatio="none" viewBox="0 0 1440 900">
           <defs>
             <linearGradient id="hero-ribbon" x1="0" x2="1">
-              <stop offset="0%" stopColor="#0075f7" stopOpacity="0" />
-              <stop offset="45%" stopColor="#2f8bff" stopOpacity="0.55" />
-              <stop offset="100%" stopColor="#1430d8" stopOpacity="0" />
+              <stop offset="0%" stopColor="#a855f7" stopOpacity="0" />
+              <stop offset="45%" stopColor="#c084fc" stopOpacity="0.55" />
+              <stop offset="100%" stopColor="#6d28d9" stopOpacity="0" />
             </linearGradient>
           </defs>
           <path d="M-100 640 C 320 430, 640 760, 1000 520 S 1500 300, 1600 360" fill="none" stroke="url(#hero-ribbon)" strokeWidth="1.4" />
@@ -110,12 +110,12 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
               className="inline-flex items-center gap-2.5 rounded-full border border-white/20 bg-black/60 px-4 py-2 text-xs font-medium text-neutral-200 shadow-[0_4px_20px_rgba(0,0,0,0.5)] backdrop-blur-md transition-all xs:gap-3 xs:px-5 xs:text-[13px] sm:py-2 lg:text-sm"
             >
               <span className="relative flex h-2 w-2">
-                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-blue-400 opacity-75" />
-                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#0075f7]" />
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-purple-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-[#a855f7]" />
               </span>
               <span className="font-semibold tracking-wide text-white">Agencia Criare</span>
               <span className="text-white/40">•</span>
-              <span className="font-medium text-blue-300">Estúdio Digital &amp; Criativo</span>
+              <span className="font-medium text-purple-300">Estúdio Digital &amp; Criativo</span>
             </div>
           </div>
 
@@ -140,9 +140,9 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             <button
               id="hero-btn-start-project"
               onClick={onStartProject}
-              className="group relative flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] via-[#0065ea] to-[#0075f7] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(0,101,234,0.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_12px_32px_rgba(0,117,247,0.7)] active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
+              className="group relative flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] via-[#0065ea] to-[#a855f7] px-5 py-3 text-sm font-semibold text-white shadow-[0_8px_24px_rgba(109,40,217,0.5)] transition-all duration-300 hover:scale-[1.02] hover:shadow-[0_12px_32px_rgba(168,85,247,0.7)] active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
             >
-              <Sparkles className="h-3.5 w-3.5 shrink-0 text-blue-200 xs:h-4 xs:w-4" />
+              <Sparkles className="h-3.5 w-3.5 shrink-0 text-purple-200 xs:h-4 xs:w-4" />
               <span className="whitespace-nowrap tracking-wide">Começar Projeto</span>
               <ArrowRight className="hidden h-3.5 w-3.5 shrink-0 transition-transform group-hover:translate-x-1 xs:inline xs:h-4 xs:w-4" />
             </button>
@@ -151,7 +151,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
               onClick={onViewPortfolio}
               className="flex flex-1 items-center justify-center gap-2 rounded-full border border-white/30 bg-black/60 px-5 py-3 text-sm font-semibold text-white shadow-lg backdrop-blur-md transition-all duration-300 hover:border-white/60 hover:bg-black/80 active:scale-[0.98] xs:gap-2.5 xs:text-base sm:flex-initial sm:px-6"
             >
-              <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-blue-300 xs:h-4 xs:w-4" />
+              <LayoutGrid className="h-3.5 w-3.5 shrink-0 text-purple-300 xs:h-4 xs:w-4" />
               <span className="whitespace-nowrap">Ver Portfólio</span>
             </button>
           </div>
@@ -161,7 +161,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             className="mt-5 max-w-xl px-2 text-center text-xs font-medium leading-relaxed text-neutral-200 drop-shadow-[0_2px_10px_rgba(0,0,0,0.95)] xs:mt-6 sm:mt-4 sm:text-[13px] md:mt-5 md:text-sm lg:hidden"
           >
             Indique um cliente e ganhe{" "}
-            <span className="font-bold text-blue-300">20% de comissão em cada projeto</span>
+            <span className="font-bold text-purple-300">20% de comissão em cada projeto</span>
             <span aria-hidden="true" className="mx-1.5 text-white/40">·</span>
             <a
               href="#referral"
@@ -169,7 +169,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
                 event.preventDefault();
                 document.getElementById("referral")?.scrollIntoView({ behavior: "smooth" });
               }}
-              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xs font-semibold text-white underline decoration-blue-400/70 underline-offset-4 transition-colors hover:text-blue-300"
+              className="inline-flex items-center gap-1 whitespace-nowrap rounded-xs font-semibold text-white underline decoration-purple-400/70 underline-offset-4 transition-colors hover:text-purple-300"
             >
               Entrar no Programa
               <ArrowRight className="h-3 w-3 shrink-0" />
@@ -181,7 +181,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             className="mt-6 flex w-full justify-center xs:mt-7 sm:mt-4 md:mt-6 lg:mt-4 lg:justify-start"
           >
             <div className="relative hidden items-center gap-2 rounded-full border border-white/20 bg-black/75 px-3 py-2 shadow-xl backdrop-blur-xl xl:gap-2.5 xl:px-4 lg:flex">
-              <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0075f7]/70 to-transparent" />
+              <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#a855f7]/70 to-transparent" />
               {SERVICES.map((service) => {
                 const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
                 const Icon = meta.icon;
@@ -194,12 +194,12 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
                       event.preventDefault();
                       scrollToService(service.id);
                     }}
-                    className="group flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 shadow-2xs transition-all duration-150 hover:scale-[1.02] hover:border-blue-400/50 hover:bg-white/[0.12] active:scale-[0.98] xl:px-4"
+                    className="group flex shrink-0 items-center gap-2 whitespace-nowrap rounded-full border border-white/10 bg-white/[0.04] px-3 py-2 shadow-2xs transition-all duration-150 hover:scale-[1.02] hover:border-purple-400/50 hover:bg-white/[0.12] active:scale-[0.98] xl:px-4"
                   >
                       <div className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border ${meta.bg}`}>
                       <Icon className={`h-4 w-4 ${meta.color}`} />
                     </div>
-                      <span className="whitespace-nowrap text-sm font-bold text-white transition-colors group-hover:text-blue-300">
+                      <span className="whitespace-nowrap text-sm font-bold text-white transition-colors group-hover:text-purple-300">
                       {SHORT_NAMES[service.id]}
                     </span>
                   </a>
@@ -208,7 +208,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             </div>
 
             <div className="relative mb-4 w-full max-w-2xl overflow-hidden rounded-xl border border-white/20 bg-black/70 p-2.5 shadow-lg backdrop-blur-xl xs:mb-5 xs:p-3 sm:mb-0 sm:p-2.5 md:p-3 lg:hidden">
-              <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#0075f7]/60 to-transparent" />
+              <div className="pointer-events-none absolute left-1/2 top-0 h-0.5 w-1/2 -translate-x-1/2 bg-gradient-to-r from-transparent via-[#a855f7]/60 to-transparent" />
               <div className="mb-2.5 flex items-center justify-center gap-1.5 xs:gap-2 xs:mb-3 sm:mb-2 md:gap-2.5">
                 {SERVICES.slice(0, 4).map((service) => {
                   const meta = SERVICE_ICONS[service.id] ?? DEFAULT_SERVICE_META;
@@ -221,12 +221,12 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
                         event.preventDefault();
                         scrollToService(service.id);
                       }}
-                      className="group flex flex-1 basis-auto items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 transition-all hover:border-blue-400/50 hover:bg-white/[0.12] sm:gap-1.5 sm:px-2.5"
+                      className="group flex flex-1 basis-auto items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-2 py-1.5 transition-all hover:border-purple-400/50 hover:bg-white/[0.12] sm:gap-1.5 sm:px-2.5"
                     >
                       <div className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border sm:h-5 sm:w-5 ${meta.bg}`}>
                         <Icon className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${meta.color}`} />
                       </div>
-                      <span className="whitespace-nowrap text-[10px] font-bold text-white group-hover:text-blue-300 xs:text-[11px] sm:text-xs">
+                      <span className="whitespace-nowrap text-[10px] font-bold text-white group-hover:text-purple-300 xs:text-[11px] sm:text-xs">
                         {SHORT_NAMES[service.id]}
                       </span>
                     </a>
@@ -245,12 +245,12 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
                         event.preventDefault();
                         scrollToService(service.id);
                       }}
-                      className="group flex flex-1 basis-auto items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-1.5 py-1 transition-all hover:border-blue-400/50 hover:bg-white/[0.12] sm:gap-1.5 sm:px-2.5 sm:py-1.5"
+                      className="group flex flex-1 basis-auto items-center justify-center gap-1 whitespace-nowrap rounded-lg border border-white/10 bg-white/[0.04] px-1.5 py-1 transition-all hover:border-purple-400/50 hover:bg-white/[0.12] sm:gap-1.5 sm:px-2.5 sm:py-1.5"
                     >
                       <div className={`flex h-4 w-4 shrink-0 items-center justify-center rounded border sm:h-5 sm:w-5 ${meta.bg}`}>
                         <Icon className={`h-3 w-3 sm:h-3.5 sm:w-3.5 ${meta.color}`} />
                       </div>
-                      <span className="whitespace-nowrap text-[10px] font-bold text-white group-hover:text-blue-300 xs:text-[11px] sm:text-xs">
+                      <span className="whitespace-nowrap text-[10px] font-bold text-white group-hover:text-purple-300 xs:text-[11px] sm:text-xs">
                         {SHORT_NAMES[service.id]}
                       </span>
                     </a>
@@ -288,7 +288,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
             }}
             className="col-span-3 flex flex-col items-center border-l border-white/20 transition-transform hover:scale-[1.02]"
           >
-            <span className="flex items-center gap-1 font-display text-2xl font-extrabold text-[#4da3ff] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[32px]">
+            <span className="flex items-center gap-1 font-display text-2xl font-extrabold text-[#c084fc] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[32px]">
               20% <ArrowUpRight className="h-5 w-5" />
             </span>
             <span className="mt-1 text-xs font-medium text-neutral-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] lg:text-sm">Comissão por Projeto</span>
@@ -315,7 +315,7 @@ export default function Hero({ onStartProject, onViewPortfolio }: HeroProps) {
       <div className="relative z-10 mx-auto mt-4 hidden w-full max-w-7xl grid-cols-4 gap-2 border-t border-white/10 pt-4 sm:grid xl:max-w-[1400px]">
         {HIGHLIGHTS.map((item) => (
           <div key={item.title} className="flex items-center gap-2 rounded-lg px-2 py-1">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#0075f7]" />
+            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a855f7]" />
             <div className="min-w-0">
               <p className="truncate text-[11px] font-semibold text-white lg:text-xs">{item.title}</p>
               <p className="truncate text-[10px] text-neutral-400">{item.text}</p>

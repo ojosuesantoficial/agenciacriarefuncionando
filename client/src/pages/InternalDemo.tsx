@@ -56,7 +56,7 @@ function DemoNav({ demo }: { demo: BusinessDemoSite }) {
               {item.label}
             </a>
           ))}
-          <a href={whatsappLink(`Olá! Quero criar um site como o demo ${demo.brand}. Pode me ajudar?`)} target="_blank" rel="noreferrer" className="rounded-xl bg-[#1430d8] px-3 py-2 text-center text-xs font-bold text-white">
+          <a href={whatsappLink(`Olá! Quero criar um site como o demo ${demo.brand}. Pode me ajudar?`)} target="_blank" rel="noreferrer" className="rounded-xl bg-[#6d28d9] px-3 py-2 text-center text-xs font-bold text-white">
             Falar com a Criare
           </a>
         </div>
@@ -229,7 +229,7 @@ export default function InternalDemo({ slug }: { slug: string }) {
   if (!demo) {
     return (
       <main className="grid min-h-screen place-items-center bg-[#fbfbfe] px-6 text-center">
-        <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1430d8]">Demo não encontrada</p><h1 className="mt-3 font-display text-4xl font-black">Esse projeto ainda está em produção.</h1><a className="mt-6 inline-flex rounded-full bg-[#1430d8] px-5 py-3 text-sm font-bold text-white" href="/">Voltar para a Agência Criare</a></div>
+        <div><p className="text-xs font-bold uppercase tracking-[0.2em] text-[#6d28d9]">Demo não encontrada</p><h1 className="mt-3 font-display text-4xl font-black">Esse projeto ainda está em produção.</h1><a className="mt-6 inline-flex rounded-full bg-[#6d28d9] px-5 py-3 text-sm font-bold text-white" href="/">Voltar para a Agência Criare</a></div>
       </main>
     );
   }
@@ -245,7 +245,7 @@ export default function InternalDemo({ slug }: { slug: string }) {
             <h1 className="font-display text-5xl font-black leading-[0.9] tracking-[-0.07em] sm:text-7xl lg:text-[6.7rem]">{demo.headline}</h1>
             <p className="mt-7 max-w-xl text-sm leading-7 opacity-65 sm:text-base">{demo.description}</p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
-              <a href={whatsappLink(`Olá! Quero criar um site como o demo ${demo.brand}. Pode me ajudar?`)} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-black ${demo.dark ? "bg-white text-black" : "bg-[#1430d8] text-white"}`}>{demo.primaryAction}<ArrowRight className="h-4 w-4" /></a>
+              <a href={whatsappLink(`Olá! Quero criar um site como o demo ${demo.brand}. Pode me ajudar?`)} target="_blank" rel="noreferrer" className={`inline-flex items-center gap-2 rounded-full px-5 py-3 text-xs font-black ${demo.dark ? "bg-white text-black" : "bg-[#6d28d9] text-white"}`}>{demo.primaryAction}<ArrowRight className="h-4 w-4" /></a>
               <a href="#experiencia" className="inline-flex items-center gap-2 rounded-full border border-current/20 px-5 py-3 text-xs font-black opacity-70 transition-opacity hover:opacity-100">Explorar demo <MoveUpRight className="h-4 w-4" /></a>
             </div>
             <div className="mt-10 flex flex-wrap gap-x-8 gap-y-3 text-xs font-semibold opacity-55">

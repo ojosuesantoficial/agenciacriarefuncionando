@@ -18,7 +18,7 @@ function PromptNav({ demo }: { demo: PromptDemoSite }) {
 
 function WatchVisual({ demo }: { demo: PromptDemoSite }) {
   const collections = [
-    ["ROYAL OCEAN", "Precision beyond the horizon", "#3b82f6", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_blue.png"],
+    ["ROYAL OCEAN", "Precision beyond the horizon", "#8b5cf6", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_blue.png"],
     ["SAHARA HERITAGE", "Timeless as the desert winds", "#d4a017", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_desert.png"],
     ["ROSE ELEGANCE", "Luxury worn like jewelry", "#ec4899", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_rose.png"],
     ["NOIR CRIMSON", "Built for passion and power", "#9f1239", "https://strvid.nyc3.cdn.digitaloceanspaces.com/motionsite/watch_sensual.png"],
@@ -187,13 +187,13 @@ function AgencyVisual({ demo }: { demo: PromptDemoSite }) {
   return (
     <div className="min-h-screen overflow-hidden bg-[#0d0d0d] text-white">
       <div className="relative min-h-[720px] px-5 pb-20 pt-32 sm:px-12 lg:px-24">
-        <div className="absolute inset-0 opacity-70 [background:radial-gradient(circle_at_20%_30%,#1e3a8a99,transparent_26%),radial-gradient(circle_at_75%_45%,#3b82f655,transparent_28%),linear-gradient(135deg,#0d0d0d,#1a1a1a)] [animation:prompt-liquid_14s_ease-in-out_infinite_alternate]" />
+        <div className="absolute inset-0 opacity-70 [background:radial-gradient(circle_at_20%_30%,#1e3a8a99,transparent_26%),radial-gradient(circle_at_75%_45%,#8b5cf655,transparent_28%),linear-gradient(135deg,#0d0d0d,#1a1a1a)] [animation:prompt-liquid_14s_ease-in-out_infinite_alternate]" />
         <div className="absolute right-[8%] top-[15%] h-56 w-56 rounded-full border border-white/20 [animation:prompt-orbit_18s_linear_infinite]" />
         <div className="relative mx-auto grid max-w-7xl items-center gap-14 lg:grid-cols-[1.1fr_.9fr]">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-blue-300">{demo.eyebrow}</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.35em] text-purple-300">{demo.eyebrow}</p>
             <h1 className="mt-7 max-w-4xl font-display text-6xl font-black leading-[.92] tracking-[-.08em] sm:text-8xl">
-              We create smart &amp; effective <span className="text-blue-400">digital solutions.</span>
+              We create smart &amp; effective <span className="text-purple-400">digital solutions.</span>
             </h1>
             <p className="mt-8 max-w-lg text-sm leading-6 text-white/55">{demo.description}</p>
             <a href="#work" className="mt-8 inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-xs font-black text-black">
@@ -202,7 +202,7 @@ function AgencyVisual({ demo }: { demo: PromptDemoSite }) {
           </div>
           <div className="relative h-[410px] [perspective:1200px]">
             <div className="absolute inset-0 grid place-items-center">
-              <div className="h-64 w-64 rounded-full border border-blue-300/30 bg-blue-500/15 blur-[1px] [box-shadow:0_0_100px_#3b82f655] [animation:prompt-float_6s_ease-in-out_infinite]" />
+              <div className="h-64 w-64 rounded-full border border-purple-300/30 bg-purple-500/15 blur-[1px] [box-shadow:0_0_100px_#8b5cf655] [animation:prompt-float_6s_ease-in-out_infinite]" />
               <span className="absolute font-display text-7xl font-black tracking-[-.15em] text-white/80">OY</span>
             </div>
             {projects.map((project, item) => (
@@ -216,7 +216,7 @@ function AgencyVisual({ demo }: { demo: PromptDemoSite }) {
                   zIndex: 10 - Math.abs(item - active),
                 }}
               >
-                <span className="text-[9px] font-bold tracking-[.2em] text-blue-300">0{item + 1} · PROJECT</span>
+                <span className="text-[9px] font-bold tracking-[.2em] text-purple-300">0{item + 1} · PROJECT</span>
                 <span className="mt-12 block font-display text-2xl font-black">{project}</span>
                 <span className="mt-3 block text-[10px] text-white/50">Clique para trazer à frente</span>
               </button>
@@ -228,11 +228,11 @@ function AgencyVisual({ demo }: { demo: PromptDemoSite }) {
         STRATEGY · DESIGN · DEVELOPMENT · MOTION · STRATEGY · DESIGN · DEVELOPMENT · MOTION
       </div>
       <section id="work" className="mx-auto max-w-7xl px-5 py-20 sm:px-12 lg:px-24">
-        <p className="text-[10px] font-bold uppercase tracking-[.3em] text-blue-300">Latest projects</p>
+        <p className="text-[10px] font-bold uppercase tracking-[.3em] text-purple-300">Latest projects</p>
         <div className="mt-7 grid gap-4 md:grid-cols-3">
           {projects.map((title, index) => (
-            <article key={title} className={`rounded-3xl p-5 ${index === active ? "bg-blue-500 text-black" : "bg-white/5"}`}>
-              <div className="aspect-[4/3] rounded-2xl bg-[linear-gradient(135deg,#3b82f6,#111827)]" />
+            <article key={title} className={`rounded-3xl p-5 ${index === active ? "bg-purple-500 text-black" : "bg-white/5"}`}>
+              <div className="aspect-[4/3] rounded-2xl bg-[linear-gradient(135deg,#8b5cf6,#111827)]" />
               <h3 className="mt-5 font-display text-2xl font-black">{title}</h3>
               <p className="mt-2 text-xs opacity-60">Digital product · 2026</p>
             </article>

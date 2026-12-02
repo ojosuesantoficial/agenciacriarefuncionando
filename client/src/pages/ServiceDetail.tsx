@@ -100,22 +100,22 @@ export default function ServiceDetail({
           <button
             type="button"
             onClick={onBack}
-            className="group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-700 shadow-2xs transition-all hover:border-[#1430d8]/40 hover:text-[#1430d8] sm:px-4 sm:text-sm"
+            className="group inline-flex items-center gap-2 rounded-full border border-neutral-200 bg-white px-3.5 py-2 text-xs font-semibold text-neutral-700 shadow-2xs transition-all hover:border-[#6d28d9]/40 hover:text-[#6d28d9] sm:px-4 sm:text-sm"
           >
             <ArrowLeft className="h-4 w-4 transition-transform group-hover:-translate-x-1" />
             <span>Voltar a Todos os Serviços</span>
           </button>
 
           <div className="flex items-center gap-1.5 text-[11px] font-medium text-neutral-500 sm:text-xs">
-            <button type="button" onClick={onBack} className="hover:text-[#1430d8]">
+            <button type="button" onClick={onBack} className="hover:text-[#6d28d9]">
               Início
             </button>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <button type="button" onClick={onBack} className="hover:text-[#1430d8]">
+            <button type="button" onClick={onBack} className="hover:text-[#6d28d9]">
               Serviços
             </button>
             <ChevronRight className="h-3.5 w-3.5 text-neutral-400" />
-            <span className="max-w-[180px] truncate font-semibold text-[#1430d8] sm:max-w-none">{service.title}</span>
+            <span className="max-w-[180px] truncate font-semibold text-[#6d28d9] sm:max-w-none">{service.title}</span>
           </div>
 
           <div className="flex items-center gap-2">
@@ -134,14 +134,14 @@ export default function ServiceDetail({
             <button
               type="button"
               onClick={() => onOpenService(prev)}
-              className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#1430d8] sm:inline-flex"
+              className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#6d28d9] sm:inline-flex"
             >
               Anterior: {prev.title}
             </button>
             <button
               type="button"
               onClick={() => onOpenService(next)}
-              className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#1430d8] sm:inline-flex"
+              className="hidden items-center gap-1 rounded-full border border-neutral-200 bg-white px-3 py-1.5 text-[11px] font-medium text-neutral-600 hover:text-[#6d28d9] sm:inline-flex"
             >
               Próximo: {next.title}
             </button>
@@ -150,10 +150,10 @@ export default function ServiceDetail({
 
         {/* Hero */}
         <div className="mt-7 max-w-4xl">
-          <div className="mb-4 inline-flex max-w-full items-center gap-2 overflow-x-auto rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[11px] font-semibold text-[#1430d8] no-scrollbar">
-            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#0075f7]" />
+          <div className="mb-4 inline-flex max-w-full items-center gap-2 overflow-x-auto rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[11px] font-semibold text-[#6d28d9] no-scrollbar">
+            <Sparkles className="h-3.5 w-3.5 shrink-0 text-[#a855f7]" />
             <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider">{service.title}</span>
-            <span className="h-1 w-1 shrink-0 rounded-full bg-[#1430d8]" />
+            <span className="h-1 w-1 shrink-0 rounded-full bg-[#6d28d9]" />
             <span className="shrink-0 font-medium text-neutral-500">{service.category}</span>
           </div>
           <h1 className="font-display text-3xl font-extrabold leading-[1.12] tracking-tight text-[#0e0e0e] xs:text-4xl sm:text-5xl lg:text-6xl">
@@ -163,8 +163,8 @@ export default function ServiceDetail({
             {service.longDescription}
           </p>
 
-          <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-blue-200 bg-blue-50/90 px-3.5 py-1.5 text-[11px] text-neutral-700">
-            <span className="text-[10.5px] font-bold uppercase tracking-wide text-[#1430d8]">Disponível em</span>
+          <div className="mt-4 inline-flex flex-wrap items-center gap-2 rounded-full border border-purple-200 bg-purple-50/90 px-3.5 py-1.5 text-[11px] text-neutral-700">
+            <span className="text-[10.5px] font-bold uppercase tracking-wide text-[#6d28d9]">Disponível em</span>
             <span className="text-neutral-300">•</span>
             <span className="font-semibold text-neutral-900">Código Sob Medida</span>
             <span className="text-neutral-300">•</span>
@@ -177,14 +177,14 @@ export default function ServiceDetail({
             <button
               type="button"
               onClick={scrollToInquiry}
-              className="inline-flex items-center gap-2 rounded-full bg-[#1430d8] px-6 py-3 text-xs font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-[#0075f7] sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full bg-[#6d28d9] px-6 py-3 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition-all hover:bg-[#a855f7] sm:text-sm"
             >
               Começar Seu Projeto
               <ArrowRight className="h-4 w-4" />
             </button>
             <a
               href="#service-portfolio-showcase-section"
-              className="inline-flex items-center gap-2 rounded-full border border-blue-200 bg-blue-50 px-5 py-3 text-xs font-semibold text-[#1430d8] shadow-2xs transition-all hover:bg-blue-100/70 sm:text-sm"
+              className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-purple-50 px-5 py-3 text-xs font-semibold text-[#6d28d9] shadow-2xs transition-all hover:bg-purple-100/70 sm:text-sm"
             >
               <Box className="h-4 w-4" />
               Ver Vitrine
@@ -204,8 +204,8 @@ export default function ServiceDetail({
         {/* What we build */}
         <div id="website-types-section" className="mt-14 sm:mt-20">
           <div className="max-w-3xl">
-            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1430d8]">
-              <Box className="h-3.5 w-3.5 text-[#0075f7]" />
+            <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
+              <Box className="h-3.5 w-3.5 text-[#a855f7]" />
               <span>O Que Construímos</span>
             </div>
             <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0e0e0e] sm:text-4xl">
@@ -224,7 +224,7 @@ export default function ServiceDetail({
                 key={card.id}
                 type="button"
                 onClick={() => openCard(card.id)}
-                className="group flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-white p-3 text-left transition-all hover:-translate-y-0.5 hover:border-[#1430d8]/50 hover:shadow-sm sm:rounded-2xl sm:p-3.5"
+                className="group flex flex-col justify-between rounded-xl border border-neutral-200/90 bg-white p-3 text-left transition-all hover:-translate-y-0.5 hover:border-[#6d28d9]/50 hover:shadow-sm sm:rounded-2xl sm:p-3.5"
               >
                 <div className="relative mb-3 aspect-[16/7] overflow-hidden rounded-lg bg-neutral-100 sm:rounded-xl">
                   <img src={card.image} alt={`Prévia de ${card.title}`} className="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105" />
@@ -232,21 +232,21 @@ export default function ServiceDetail({
                 </div>
                 <div>
                   <div className="mb-2 flex items-center justify-between">
-                    <span className="flex h-5 w-5 items-center justify-center rounded-md border border-blue-100 bg-blue-50 text-[10px] font-bold text-[#1430d8] sm:h-5.5 sm:w-5.5 sm:rounded-lg sm:text-[11px]">
+                    <span className="flex h-5 w-5 items-center justify-center rounded-md border border-purple-100 bg-purple-50 text-[10px] font-bold text-[#6d28d9] sm:h-5.5 sm:w-5.5 sm:rounded-lg sm:text-[11px]">
                       0{cardIndex + 1}
                     </span>
                     <span className="rounded-full bg-neutral-100 px-1.5 py-0.5 text-[9px] font-bold text-neutral-500 sm:text-[10px]">
                       {card.badge}
                     </span>
                   </div>
-                  <h3 className="font-display text-xs font-bold leading-tight text-[#0e0e0e] transition-colors group-hover:text-[#1430d8] sm:text-[13px]">
+                  <h3 className="font-display text-xs font-bold leading-tight text-[#0e0e0e] transition-colors group-hover:text-[#6d28d9] sm:text-[13px]">
                     {card.title}
                   </h3>
                   <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-neutral-500">{card.text}</p>
                 </div>
-                <div className="mt-2.5 flex items-center justify-between border-t border-neutral-100 pt-2 text-[11px] font-semibold text-[#1430d8]">
+                <div className="mt-2.5 flex items-center justify-between border-t border-neutral-100 pt-2 text-[11px] font-semibold text-[#6d28d9]">
                   <span>Explorar Detalhes</span>
-                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-blue-50 transition-colors group-hover:bg-[#1430d8] group-hover:text-white">
+                  <div className="flex h-5 w-5 items-center justify-center rounded-full bg-purple-50 transition-colors group-hover:bg-[#6d28d9] group-hover:text-white">
                     <ArrowRight className="h-3 w-3 transition-transform group-hover:translate-x-0.5" />
                   </div>
                 </div>
@@ -258,8 +258,8 @@ export default function ServiceDetail({
         {/* Included */}
         <div className="mt-10 rounded-xl border border-neutral-200/90 bg-white p-4 shadow-2xs sm:mt-14 sm:rounded-2xl sm:p-6">
           <div className="max-w-2xl">
-            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1430d8] sm:text-[11px]">
-              <Check className="h-3 w-3 text-[#0075f7]" />
+            <div className="mb-2 inline-flex items-center gap-1.5 rounded-full border border-purple-100 bg-purple-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9] sm:text-[11px]">
+              <Check className="h-3 w-3 text-[#a855f7]" />
               <span>O Que Está Incluído</span>
             </div>
             <h2 className="font-display text-lg font-bold tracking-tight text-[#0e0e0e] sm:text-xl md:text-2xl">
@@ -273,10 +273,10 @@ export default function ServiceDetail({
             {service.deliverables.map((item) => (
               <div
                 key={item}
-                className="flex items-start gap-2 rounded-lg border border-neutral-200/70 bg-[#fbfbfe] p-2.5 transition-all hover:border-[#1430d8]/30 hover:bg-white sm:rounded-xl"
+                className="flex items-start gap-2 rounded-lg border border-neutral-200/70 bg-[#fbfbfe] p-2.5 transition-all hover:border-[#6d28d9]/30 hover:bg-white sm:rounded-xl"
               >
-                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-blue-100/60 bg-blue-50 text-[#1430d8] shadow-2xs sm:h-8 sm:w-8">
-                  <Check className="h-3.5 w-3.5 text-[#1430d8]" />
+                <div className="mt-0.5 flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-purple-100/60 bg-purple-50 text-[#6d28d9] shadow-2xs sm:h-8 sm:w-8">
+                  <Check className="h-3.5 w-3.5 text-[#6d28d9]" />
                 </div>
                 <span className="break-words font-display text-xs font-semibold leading-snug text-[#0e0e0e] sm:text-[13px]">
                   {item}
@@ -296,8 +296,8 @@ export default function ServiceDetail({
         {/* Process */}
         <div className="mt-8">
           <div className="mb-3 max-w-2xl">
-            <div className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-blue-100 bg-blue-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1430d8]">
-              <Rocket className="h-3 w-3 text-[#0075f7]" />
+            <div className="mb-1 inline-flex items-center gap-1.5 rounded-full border border-purple-100 bg-purple-50 px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9]">
+              <Rocket className="h-3 w-3 text-[#a855f7]" />
               <span>Fluxo Passo a Passo</span>
             </div>
             <h2 className="font-display text-sm font-bold tracking-tight text-[#0e0e0e] sm:text-base md:text-lg">
@@ -308,14 +308,14 @@ export default function ServiceDetail({
             {PROCESS.map((phase) => (
               <div
                 key={phase.step}
-                className="flex flex-col justify-between rounded-lg border border-neutral-200/80 bg-white p-2.5 shadow-2xs transition-all hover:border-[#1430d8]/30 sm:rounded-xl"
+                className="flex flex-col justify-between rounded-lg border border-neutral-200/80 bg-white p-2.5 shadow-2xs transition-all hover:border-[#6d28d9]/30 sm:rounded-xl"
               >
                 <div className="mb-1 flex items-center justify-between">
-                  <span className="rounded border border-blue-100 bg-blue-50 px-1.5 py-0.2 font-display text-[10px] font-extrabold text-[#1430d8] sm:text-[11px]">
+                  <span className="rounded border border-purple-100 bg-purple-50 px-1.5 py-0.2 font-display text-[10px] font-extrabold text-[#6d28d9] sm:text-[11px]">
                     {phase.step}
                   </span>
-                  <div className="flex h-4 w-4 items-center justify-center rounded bg-blue-50 text-[#1430d8] sm:h-5 sm:w-5">
-                    <phase.icon className="h-2.5 w-2.5 text-[#1430d8]" />
+                  <div className="flex h-4 w-4 items-center justify-center rounded bg-purple-50 text-[#6d28d9] sm:h-5 sm:w-5">
+                    <phase.icon className="h-2.5 w-2.5 text-[#6d28d9]" />
                   </div>
                 </div>
                 <h4 className="mb-0.5 font-display text-[11px] font-bold leading-tight text-[#0e0e0e] sm:text-xs">
@@ -331,8 +331,8 @@ export default function ServiceDetail({
         <div id="service-portfolio-showcase-section" className="mt-14 scroll-mt-28 sm:mt-20">
           <div className="flex flex-col justify-between gap-4 border-b border-neutral-200 pb-5 sm:flex-row sm:items-end">
             <div>
-              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#1430d8]">
-                <Box className="h-3.5 w-3.5 text-[#0075f7]" />
+              <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
+                <Box className="h-3.5 w-3.5 text-[#a855f7]" />
                 <span>{service.title} • Vitrine</span>
               </div>
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0e0e0e] sm:text-4xl">
@@ -342,7 +342,7 @@ export default function ServiceDetail({
                 Explore implementações reais de clientes em {service.title.toLowerCase()}:
               </p>
             </div>
-            <span className="inline-flex w-fit items-center rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#1430d8] shadow-2xs">
+            <span className="inline-flex w-fit items-center rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#6d28d9] shadow-2xs">
               {projects.length} de {projects.length} Projetos
             </span>
           </div>
@@ -371,7 +371,7 @@ export default function ServiceDetail({
                 <article
                   key={project.id}
                   onClick={() => onOpenProject(project)}
-                  className="group cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all hover:-translate-y-1 hover:border-[#1430d8]/40 hover:shadow-lg"
+                  className="group cursor-pointer overflow-hidden rounded-2xl border border-neutral-200 bg-white transition-all hover:-translate-y-1 hover:border-[#6d28d9]/40 hover:shadow-lg"
                 >
                   <div className="relative aspect-[16/11] overflow-hidden bg-neutral-100">
                     <img
@@ -386,14 +386,14 @@ export default function ServiceDetail({
                     </span>
                   </div>
                   <div className="p-3.5">
-                    <h3 className="font-display text-sm font-bold leading-snug text-[#0e0e0e] group-hover:text-[#1430d8]">
+                    <h3 className="font-display text-sm font-bold leading-snug text-[#0e0e0e] group-hover:text-[#6d28d9]">
                       {project.title}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-neutral-600">
                       {project.description}
                     </p>
                     <div className="mt-3 flex items-center justify-between border-t border-neutral-100 pt-2.5">
-                      <span className="text-[11px] font-semibold text-neutral-600 group-hover:text-[#1430d8]">
+                      <span className="text-[11px] font-semibold text-neutral-600 group-hover:text-[#6d28d9]">
                         Ver Detalhes
                       </span>
                       <a
@@ -401,7 +401,7 @@ export default function ServiceDetail({
                         target="_blank"
                         rel="noopener noreferrer"
                         onClick={(event) => event.stopPropagation()}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#1430d8] px-2.5 py-1 text-[10.5px] font-bold text-white hover:bg-[#0075f7]"
+                        className="inline-flex items-center gap-1 rounded-full bg-[#6d28d9] px-2.5 py-1 text-[10.5px] font-bold text-white hover:bg-[#a855f7]"
                       >
                         Demo ao Vivo
                         <ExternalLink className="h-3 w-3" />
@@ -416,11 +416,11 @@ export default function ServiceDetail({
 
         <div id="service-inquiry-section" className="mt-12 scroll-mt-28 rounded-3xl border border-neutral-200 bg-white p-2 sm:mt-16 sm:p-3">
           <div className="flex flex-wrap items-center gap-2 border-b border-neutral-100 px-3 pb-3 pt-2">
-            <Link2 className="h-4 w-4 text-[#1430d8]" />
+            <Link2 className="h-4 w-4 text-[#6d28d9]" />
             <span className="text-xs font-bold text-neutral-900">
               Solicitar orçamento para {service.title}
             </span>
-            <span className="rounded-full border border-blue-100 bg-blue-50 px-2 py-0.5 text-[10px] font-semibold text-[#1430d8]">
+            <span className="rounded-full border border-purple-100 bg-purple-50 px-2 py-0.5 text-[10px] font-semibold text-[#6d28d9]">
               Resposta em 2–4h
             </span>
           </div>

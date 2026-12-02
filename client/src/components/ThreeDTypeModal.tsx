@@ -62,25 +62,25 @@ export default function ThreeDTypeModal({ type, onClose, onRequest }: ThreeDType
           </div>
 
           <div className="p-4 sm:p-6">
-            <p className="text-[11px] font-bold uppercase tracking-wider text-[#1430d8]">O que é</p>
+            <p className="text-[11px] font-bold uppercase tracking-wider text-[#6d28d9]">O que é</p>
             <p className="mt-1 text-xs leading-relaxed text-neutral-700">{type.whatIsIt}</p>
 
             <div className="mt-4 grid grid-cols-2 gap-2">
               <div className="rounded-xl border border-neutral-200 bg-white p-2.5">
                 <p className="flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-neutral-500">
-                  <Clock3 className="h-3 w-3 text-[#1430d8]" /> Prazo estimado
+                  <Clock3 className="h-3 w-3 text-[#6d28d9]" /> Prazo estimado
                 </p>
                 <p className="mt-0.5 text-[11px] font-semibold text-neutral-900">{type.estimatedDelivery}</p>
               </div>
               <div className="rounded-xl border border-neutral-200 bg-white p-2.5">
                 <p className="flex items-center gap-1 text-[9.5px] font-bold uppercase tracking-wider text-neutral-500">
-                  <Layers3 className="h-3 w-3 text-[#1430d8]" /> Ideal para
+                  <Layers3 className="h-3 w-3 text-[#6d28d9]" /> Ideal para
                 </p>
                 <p className="mt-0.5 line-clamp-2 text-[10px] font-medium leading-snug text-neutral-700">{type.bestFor}</p>
               </div>
             </div>
 
-            <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#1430d8]">O que você recebe</p>
+            <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#6d28d9]">O que você recebe</p>
             <ul className="mt-1.5 grid gap-1">
               {type.whatClientGets.slice(0, 6).map((item) => (
                 <li key={item} className="flex items-start gap-1.5 text-[11px] leading-snug text-neutral-700">
@@ -90,7 +90,7 @@ export default function ThreeDTypeModal({ type, onClose, onRequest }: ThreeDType
               ))}
             </ul>
 
-            <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#1430d8]">Páginas incluídas</p>
+            <p className="mt-4 text-[11px] font-bold uppercase tracking-wider text-[#6d28d9]">Páginas incluídas</p>
             <div className="mt-1.5 flex flex-wrap gap-1">
               {type.pagesIncluded.map((page) => (
                 <span
@@ -118,7 +118,7 @@ export default function ThreeDTypeModal({ type, onClose, onRequest }: ThreeDType
                   onRequest();
                   onClose();
                 }}
-                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1430d8] px-4 py-3 text-xs font-bold text-white transition-colors hover:bg-[#0075f7] sm:text-sm"
+                className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6d28d9] px-4 py-3 text-xs font-bold text-white transition-colors hover:bg-[#a855f7] sm:text-sm"
               >
                 Solicitar Orçamento
                 <ArrowRight className="h-3.5 w-3.5" />

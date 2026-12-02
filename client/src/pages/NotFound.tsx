@@ -36,8 +36,8 @@ export default function NotFound() {
         <CardContent className="pt-8 pb-8 text-center">
           <div className="flex justify-center mb-6">
             <div className="relative">
-              <div className="absolute inset-0 bg-blue-100 rounded-full animate-pulse" />
-              <AlertCircle className="relative h-16 w-16 text-[#1430d8]" />
+              <div className="absolute inset-0 bg-purple-100 rounded-full animate-pulse" />
+              <AlertCircle className="relative h-16 w-16 text-[#6d28d9]" />
             </div>
           </div>
 
@@ -59,7 +59,7 @@ export default function NotFound() {
           >
             <Button
               onClick={handleGoHome}
-              className="bg-[#1430d8] hover:bg-[#0075f7] text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
+              className="bg-[#6d28d9] hover:bg-[#a855f7] text-white px-6 py-2.5 rounded-lg transition-all duration-200 shadow-md hover:shadow-lg"
             >
               <Home className="w-4 h-4 mr-2" />
               Voltar ao início

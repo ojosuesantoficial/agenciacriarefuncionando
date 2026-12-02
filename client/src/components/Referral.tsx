@@ -110,19 +110,19 @@ export default function Referral() {
       className="relative scroll-mt-nav overflow-hidden bg-neutral-950 px-4 py-12 text-white sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
       <div className="pointer-events-none absolute inset-0 grid-lines opacity-60" />
-      <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#1430d8]/35 blur-[110px]" />
-      <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-[#0075f7]/20 blur-[110px]" />
+      <div className="pointer-events-none absolute -right-24 top-0 h-80 w-80 rounded-full bg-[#6d28d9]/35 blur-[110px]" />
+      <div className="pointer-events-none absolute -left-20 bottom-0 h-72 w-72 rounded-full bg-[#a855f7]/20 blur-[110px]" />
 
       <div className="relative mx-auto max-w-7xl xl:max-w-[1400px]">
         <div className="mx-auto max-w-3xl text-center">
-          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-blue-200 sm:text-xs">
+          <div className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-purple-200 sm:text-xs">
             <Handshake className="h-3.5 w-3.5" />
             Programa de Parceiros
             <span className="text-white/30">·</span>
             <span className="text-white">20% de Comissão em Cada Projeto</span>
           </div>
           <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight xs:text-3xl sm:text-4xl md:text-5xl">
-            Traga Clientes &amp; Ganhe <span className="text-[#4da3ff]">20% de Comissão</span>
+            Traga Clientes &amp; Ganhe <span className="text-[#c084fc]">20% de Comissão</span>
           </h2>
           <p className="mx-auto mt-3 max-w-2xl text-xs leading-relaxed text-neutral-300 sm:text-sm">
             Gere seu token de parceiro, conecte clientes ao estúdio e receba seus 20% em marcos claros: 5% no kickoff (quando o cliente paga 25%), 5% na demonstração intermediária (quando o cliente paga 35%) e 10% na entrega final (quando o cliente paga os 40%).
@@ -133,7 +133,7 @@ export default function Referral() {
           {["1. Obtenha Token & Recibo", "2. Conecte o Cliente", "3. Comissão de 20% (5% + 5% + 10%)"].map((step, stepIndex) => (
             <div key={step} className="flex items-center gap-2">
               <span className="rounded-full border border-white/10 bg-white/5 px-3 py-1.5">{step}</span>
-              {stepIndex < 2 && <ArrowRight className="h-3 w-3 text-blue-400" />}
+              {stepIndex < 2 && <ArrowRight className="h-3 w-3 text-purple-400" />}
             </div>
           ))}
         </div>
@@ -179,7 +179,7 @@ export default function Referral() {
                           navigator.clipboard?.writeText(slip.token).catch(() => {});
                           setCopied(true);
                         }}
-                        className="inline-flex items-center gap-1 text-[10px] font-bold text-blue-300 hover:text-white"
+                        className="inline-flex items-center gap-1 text-[10px] font-bold text-purple-300 hover:text-white"
                       >
                         {copied ? <ClipboardCheck className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
                         {copied ? "Copiado" : "Copiar"}
@@ -240,7 +240,7 @@ export default function Referral() {
                         onChange={(event) => setName(event.target.value)}
                         required
                         placeholder="Nome completo"
-                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                       />
                     </label>
                     <label className="text-[11px] font-semibold text-neutral-300">
@@ -251,7 +251,7 @@ export default function Referral() {
                         onChange={(event) => setEmail(event.target.value)}
                         required
                         placeholder="voce@gmail.com"
-                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                       />
                     </label>
                     <label className="text-[11px] font-semibold text-neutral-300">
@@ -260,7 +260,7 @@ export default function Referral() {
                         value={whatsapp}
                         onChange={(event) => setWhatsapp(event.target.value)}
                         placeholder="+55 41 9 0000-0000"
-                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                       />
                     </label>
                     <label className="text-[11px] font-semibold text-neutral-300">
@@ -268,7 +268,7 @@ export default function Referral() {
                       <select
                         value={payout}
                         onChange={(event) => setPayout(event.target.value)}
-                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none focus:border-blue-400/60"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none focus:border-purple-400/60"
                       >
                         {PAYOUT_METHODS.map((method) => (
                           <option key={method} value={method} className="bg-neutral-900">
@@ -282,7 +282,7 @@ export default function Referral() {
                       <select
                         value={service}
                         onChange={(event) => handleServiceChange(event.target.value)}
-                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none focus:border-blue-400/60"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none focus:border-purple-400/60"
                       >
                         {SERVICES.map((item) => (
                           <option key={item.id} value={item.title} className="bg-neutral-900">
@@ -296,7 +296,7 @@ export default function Referral() {
                       <select
                         value={category}
                         onChange={(event) => setCategory(event.target.value)}
-                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none focus:border-blue-400/60"
+                        className="mt-1 h-10 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none focus:border-purple-400/60"
                       >
                         {activeService.subcategories.map((item) => (
                           <option key={item} value={item} className="bg-neutral-900">
@@ -316,13 +316,13 @@ export default function Referral() {
                         value={clientName}
                         onChange={(event) => setClientName(event.target.value)}
                         placeholder="Nome da empresa / cliente"
-                        className="h-9 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                        className="h-9 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                       />
                       <input
                         value={clientContact}
                         onChange={(event) => setClientContact(event.target.value)}
                         placeholder="E-mail ou telefone do cliente"
-                        className="h-9 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                        className="h-9 w-full rounded-lg border border-white/15 bg-neutral-900/70 px-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                       />
                     </div>
                     <textarea
@@ -330,13 +330,13 @@ export default function Referral() {
                       onChange={(event) => setScope(event.target.value)}
                       rows={2}
                       placeholder="Escopo ou necessidade do cliente (opcional)"
-                      className="mt-2 w-full resize-none rounded-lg border border-white/15 bg-neutral-900/70 p-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                      className="mt-2 w-full resize-none rounded-lg border border-white/15 bg-neutral-900/70 p-3 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-5 py-3 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.01] sm:text-sm"
+                    className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] to-[#a855f7] px-5 py-3 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.01] sm:text-sm"
                   >
                     <Ticket className="h-4 w-4" />
                     Gerar Token de Parceiro &amp; Recibo de 20%
@@ -357,12 +357,12 @@ export default function Referral() {
                     value={searchToken}
                     onChange={(event) => setSearchToken(event.target.value)}
                     placeholder="Digite seu token (ex.: CRI-PART-2026)"
-                    className="h-11 w-full rounded-full border border-white/15 bg-neutral-900/70 pl-9 pr-4 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-blue-400/60"
+                    className="h-11 w-full rounded-full border border-white/15 bg-neutral-900/70 pl-9 pr-4 text-xs text-white outline-none placeholder:text-neutral-500 focus:border-purple-400/60"
                   />
                 </div>
                 <button
                   type="submit"
-                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#1430d8] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#0075f7]"
+                  className="inline-flex items-center justify-center gap-2 rounded-full bg-[#6d28d9] px-5 py-2.5 text-xs font-bold text-white hover:bg-[#a855f7]"
                 >
                   <Search className="h-3.5 w-3.5" />
                   Consultar
@@ -384,7 +384,7 @@ export default function Referral() {
                         {searchResult.service} · {searchResult.category}
                       </p>
                     </div>
-                    <span className="rounded-full border border-blue-400/30 bg-blue-500/10 px-3 py-1 text-[10px] font-bold text-blue-200">
+                    <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-3 py-1 text-[10px] font-bold text-purple-200">
                       Em negociação
                     </span>
                   </div>

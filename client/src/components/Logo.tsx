@@ -6,14 +6,14 @@ interface LogoMarkProps {
 export function LogoMark({ className = "h-9 w-9" }: LogoMarkProps) {
   return (
     <span
-      className={`${className} relative inline-flex items-center justify-center overflow-hidden rounded-[10px] bg-white shadow-[0_2px_10px_rgba(0,117,247,0.25)] ring-1 ring-slate-300/70`}
+      className={`${className} relative inline-flex items-center justify-center overflow-hidden rounded-[10px] bg-white shadow-[0_2px_10px_rgba(168,85,247,0.25)] ring-1 ring-slate-300/70`}
       aria-hidden="true"
     >
       <svg viewBox="0 0 40 40" className="h-full w-full">
         <defs>
           <linearGradient id="criare-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#0075f7" />
-            <stop offset="100%" stopColor="#1430d8" />
+            <stop offset="0%" stopColor="#a855f7" />
+            <stop offset="100%" stopColor="#6d28d9" />
           </linearGradient>
         </defs>
         <path
@@ -22,7 +22,7 @@ export function LogoMark({ className = "h-9 w-9" }: LogoMarkProps) {
         />
         <path
           d="M28.6 8.4a12.8 12.8 0 0 1 2.1 6.4"
-          stroke="#0075f7"
+          stroke="#a855f7"
           strokeWidth="2.4"
           strokeLinecap="round"
           fill="none"
@@ -56,7 +56,7 @@ export function Logo({
       <LogoMark className="h-9 w-9 shrink-0 transition-transform duration-200 group-hover:scale-105 sm:h-10 sm:w-10" />
       <span className="flex flex-col items-start leading-tight">
         <span className="flex items-center gap-1 whitespace-nowrap text-[15px] sm:text-base">
-          <span className="bg-gradient-to-r from-[#0075f7] to-[#1430d8] bg-clip-text font-extrabold tracking-tight text-transparent">
+          <span className="bg-gradient-to-r from-[#a855f7] to-[#6d28d9] bg-clip-text font-extrabold tracking-tight text-transparent">
             Agencia
           </span>
           <span

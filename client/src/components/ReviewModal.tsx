@@ -114,7 +114,7 @@ export default function ReviewModal({ open, onClose, onSubmit }: ReviewModalProp
                   value={name}
                   onChange={(event) => setName(event.target.value)}
                   required
-                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   placeholder="Nome e sobrenome"
                 />
               </label>
@@ -123,7 +123,7 @@ export default function ReviewModal({ open, onClose, onSubmit }: ReviewModalProp
                 <input
                   value={role}
                   onChange={(event) => setRole(event.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   placeholder="Fundador"
                 />
               </label>
@@ -132,7 +132,7 @@ export default function ReviewModal({ open, onClose, onSubmit }: ReviewModalProp
                 <input
                   value={location}
                   onChange={(event) => setLocation(event.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   placeholder="São Paulo, Brasil"
                 />
               </label>
@@ -141,7 +141,7 @@ export default function ReviewModal({ open, onClose, onSubmit }: ReviewModalProp
                 <select
                   value={projectType}
                   onChange={(event) => setProjectType(event.target.value)}
-                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                 >
                   {SERVICES.map((service) => (
                     <option key={service.id} value={service.title}>
@@ -182,7 +182,7 @@ export default function ReviewModal({ open, onClose, onSubmit }: ReviewModalProp
                 onChange={(event) => setQuote(event.target.value)}
                 required
                 rows={4}
-                className="mt-1 w-full resize-none rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                className="mt-1 w-full resize-none rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                 placeholder="Como foi o processo, a comunicação e o resultado final?"
               />
             </label>
@@ -190,7 +190,7 @@ export default function ReviewModal({ open, onClose, onSubmit }: ReviewModalProp
             <button
               type="submit"
               disabled={!canSubmit}
-              className="w-full rounded-full bg-[#1430d8] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#0075f7] disabled:cursor-not-allowed disabled:opacity-50"
+              className="w-full rounded-full bg-[#6d28d9] px-4 py-2.5 text-xs font-bold text-white transition-colors hover:bg-[#a855f7] disabled:cursor-not-allowed disabled:opacity-50"
             >
               Enviar Avaliação
             </button>

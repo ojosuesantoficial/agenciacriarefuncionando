@@ -23,7 +23,7 @@ export default function Footer() {
             </p>
             <a
               href="#referral"
-              className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-blue-300 underline decoration-blue-400/50 underline-offset-4 hover:text-white"
+              className="mt-3 inline-flex items-center gap-1 text-[11px] font-semibold text-purple-300 underline decoration-purple-400/50 underline-offset-4 hover:text-white"
             >
               Indique um cliente e ganhe 20% de comissão em cada projeto
             </a>
@@ -35,7 +35,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${social.label} da Agencia Criare`}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:border-blue-400/40 hover:text-white"
+                  className="flex h-8 w-8 items-center justify-center rounded-full border border-white/10 bg-white/5 text-neutral-300 transition-colors hover:border-purple-400/40 hover:text-white"
                 >
                   <social.icon className="h-3.5 w-3.5" />
                 </a>
@@ -50,14 +50,14 @@ export default function Footer() {
               </p>
               <a
                 href={`mailto:${BRAND.email}`}
-                className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-white hover:text-blue-300"
+                className="mt-2 flex items-center gap-1.5 text-xs font-semibold text-white hover:text-purple-300"
               >
-                <Mail className="h-3.5 w-3.5 text-blue-400" />
+                <Mail className="h-3.5 w-3.5 text-purple-400" />
                 {BRAND.email}
               </a>
               <a
                 href="#contact"
-                className="mt-2 inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-[10.5px] font-semibold text-neutral-200 hover:border-blue-400/40 hover:text-white"
+                className="mt-2 inline-flex items-center gap-1 rounded-full border border-white/15 px-3 py-1.5 text-[10.5px] font-semibold text-neutral-200 hover:border-purple-400/40 hover:text-white"
               >
                 Começar um Projeto
               </a>
@@ -66,11 +66,11 @@ export default function Footer() {
             <div>
               <p className="text-[10px] font-bold uppercase tracking-wider text-neutral-500">Presença global</p>
               <p className="mt-2 flex items-center gap-1.5 text-[11px] text-neutral-300">
-                <MapPin className="h-3.5 w-3.5 text-blue-400" />
+                <MapPin className="h-3.5 w-3.5 text-purple-400" />
                 Brasil — Sede de Engenharia
               </p>
               <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-neutral-300">
-                <MapPin className="h-3.5 w-3.5 text-blue-400" />
+                <MapPin className="h-3.5 w-3.5 text-purple-400" />
                 Global — Parcerias Internacionais
               </p>
             </div>
@@ -81,13 +81,13 @@ export default function Footer() {
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-white hover:text-blue-300"
+                className="mt-2 flex items-center gap-1.5 text-[11px] font-semibold text-white hover:text-purple-300"
               >
-                <Phone className="h-3.5 w-3.5 text-blue-400" />
+                <Phone className="h-3.5 w-3.5 text-purple-400" />
                 {BRAND.phoneDisplay}
               </a>
               <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-neutral-400">
-                <Clock className="h-3.5 w-3.5 text-blue-400" />
+                <Clock className="h-3.5 w-3.5 text-purple-400" />
                 Seg – Dom · Fusos globais
               </p>
             </div>

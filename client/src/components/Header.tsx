@@ -110,7 +110,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                           ? "text-white"
                           : "text-white/80 hover:text-white"
                         : isActive
-                          ? "text-[#1430d8]"
+                          ? "text-[#6d28d9]"
                           : "text-neutral-600 hover:text-[#0e0e0e]"
                     }`}
                   >
@@ -119,7 +119,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                         className={`absolute inset-0 -z-10 rounded-full border ${
                           dark
                             ? "border-white/20 bg-white/15"
-                            : "border-blue-200/70 bg-blue-50/90"
+                            : "border-purple-200/70 bg-purple-50/90"
                         }`}
                       />
                     )}
@@ -134,7 +134,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                 href={whatsappLink()}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-4 py-2.5 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.02] xl:inline-flex"
+                className="hidden items-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] to-[#a855f7] px-4 py-2.5 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.02] xl:inline-flex"
               >
                 <MessageCircle className="h-3.5 w-3.5" />
                 WhatsApp
@@ -182,7 +182,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
                 className="flex items-center justify-between rounded-xl px-3.5 py-3 text-left text-sm font-semibold text-neutral-100 transition-colors hover:bg-white/5"
               >
                 <span className="flex items-center gap-3">
-                  <span className="font-mono text-[10px] text-blue-400">
+                  <span className="font-mono text-[10px] text-purple-400">
                     0{index + 1}
                   </span>
                   {link.label}
@@ -195,7 +195,7 @@ export default function Header({ isServicePage, onNavigate, onHome }: HeaderProp
             href={whatsappLink()}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-4 py-3 text-sm font-bold text-white"
+            className="mt-3 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#6d28d9] to-[#a855f7] px-4 py-3 text-sm font-bold text-white"
           >
             <MessageCircle className="h-4 w-4" />
             Falar no WhatsApp

@@ -45,19 +45,19 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
       id="work"
       className="relative scroll-mt-nav overflow-hidden border-t border-neutral-200/80 bg-[#fbfbfe] px-4 py-10 text-[#0e0e0e] sm:px-6 sm:py-16 lg:px-8 lg:py-20"
     >
-      <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[300px] w-[340px] -translate-x-1/2 bg-gradient-to-b from-blue-100/50 via-indigo-50/30 to-transparent blur-[100px] sm:w-[600px] sm:h-[400px] md:w-[900px]" />
+      <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[300px] w-[340px] -translate-x-1/2 bg-gradient-to-b from-purple-100/50 via-violet-50/30 to-transparent blur-[100px] sm:w-[600px] sm:h-[400px] md:w-[900px]" />
 
       <div className="mx-auto max-w-7xl xl:max-w-[1400px]">
         <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
           <div className="max-w-2xl">
-            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1430d8] sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#0075f7]" />
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9] sm:text-xs">
+              <Sparkles className="h-3.5 w-3.5 text-[#a855f7]" />
               <span>Trabalhos Selecionados</span>
               <span className="text-neutral-300">•</span>
               <span className="text-neutral-500">{PROJECTS.length} Projetos em Destaque</span>
             </div>
             <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0e0e0e] xs:text-3xl sm:text-4xl md:text-5xl">
-              Feito com Precisão. <span className="text-gradient-blue">Entregue no Mundo Todo.</span>
+              Feito com Precisão. <span className="text-gradient-purple">Entregue no Mundo Todo.</span>
             </h2>
             <p className="mt-3 max-w-2xl text-xs leading-relaxed text-neutral-600 sm:text-sm">
               Uma seleção de plataformas web prontas para produção, experiências 3D interativas, lojas de referência e sistemas visuais criativos entregues para clientes ambiciosos no mundo inteiro.
@@ -71,7 +71,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
               ["95+", "Velocidade & Qualidade", "Core Web Vitals"],
             ].map(([value, label, sub]) => (
               <div key={label} className="rounded-xl border border-neutral-200 bg-white/80 p-2.5 text-center shadow-2xs backdrop-blur-sm">
-                <p className="font-display text-lg font-extrabold text-[#1430d8] sm:text-xl">{value}</p>
+                <p className="font-display text-lg font-extrabold text-[#6d28d9] sm:text-xl">{value}</p>
                 <p className="text-[9px] font-semibold leading-tight text-neutral-700 sm:text-[10px]">{label}</p>
                 <p className="mt-0.5 hidden text-[9px] text-neutral-400 sm:block">{sub}</p>
               </div>
@@ -91,7 +91,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                   value={query}
                   onChange={(event) => setQuery(event.target.value)}
                   placeholder="Buscar sites por nome ou tipo..."
-                  className="h-9 w-full rounded-full border border-neutral-200 bg-neutral-50 pl-9 pr-3 text-xs text-neutral-800 outline-none transition-colors placeholder:text-neutral-400 focus:border-[#1430d8]/40 focus:bg-white"
+                  className="h-9 w-full rounded-full border border-neutral-200 bg-neutral-50 pl-9 pr-3 text-xs text-neutral-800 outline-none transition-colors placeholder:text-neutral-400 focus:border-[#6d28d9]/40 focus:bg-white"
                 />
               </div>
               <div className="flex items-center gap-1 rounded-full border border-neutral-200 bg-neutral-50 p-0.5">
@@ -100,7 +100,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                   onClick={() => setView("grid")}
                   aria-label="Visualização em grade"
                   className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
-                    view === "grid" ? "bg-white text-[#1430d8] shadow-xs" : "text-neutral-500 hover:text-neutral-800"
+                    view === "grid" ? "bg-white text-[#6d28d9] shadow-xs" : "text-neutral-500 hover:text-neutral-800"
                   }`}
                 >
                   <LayoutGrid className="h-3.5 w-3.5" />
@@ -110,7 +110,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                   onClick={() => setView("list")}
                   aria-label="Visualização em lista"
                   className={`flex h-8 w-8 items-center justify-center rounded-full transition-colors ${
-                    view === "list" ? "bg-white text-[#1430d8] shadow-xs" : "text-neutral-500 hover:text-neutral-800"
+                    view === "list" ? "bg-white text-[#6d28d9] shadow-xs" : "text-neutral-500 hover:text-neutral-800"
                   }`}
                 >
                   <List className="h-3.5 w-3.5" />
@@ -118,7 +118,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
               </div>
             </div>
             <span className="text-[11px] font-semibold text-neutral-500">
-              <span className="text-[#1430d8]">{filtered.length}</span> de {PROJECTS.length} projetos
+              <span className="text-[#6d28d9]">{filtered.length}</span> de {PROJECTS.length} projetos
             </span>
           </div>
 
@@ -140,7 +140,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                   onClick={() => setCategory(item)}
                   className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
                     isActive
-                      ? "bg-[#1430d8] text-white shadow-xs"
+                      ? "bg-[#6d28d9] text-white shadow-xs"
                       : "border border-neutral-200/80 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-950"
                   }`}
                 >
@@ -167,7 +167,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                 setQuery("");
                 setCategory("Todos");
               }}
-              className="mt-3 rounded-full bg-[#1430d8] px-4 py-2 text-xs font-bold text-white"
+              className="mt-3 rounded-full bg-[#6d28d9] px-4 py-2 text-xs font-bold text-white"
             >
               Limpar filtros
             </button>
@@ -185,7 +185,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                 key={project.id}
                 id={`portfolio-card-${project.id}`}
                 onClick={() => onOpenProject(project)}
-                className={`group cursor-pointer overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#1430d8]/40 hover:shadow-[0_20px_40px_rgba(20,48,216,0.12)] ${
+                className={`group cursor-pointer overflow-hidden rounded-2xl border border-neutral-200/90 bg-white transition-all duration-300 hover:-translate-y-1 hover:border-[#6d28d9]/40 hover:shadow-[0_20px_40px_rgba(109,40,217,0.12)] ${
                   view === "list" ? "flex flex-col sm:flex-row" : "flex flex-col"
                 }`}
               >
@@ -210,7 +210,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                     {project.subcategory}
                   </span>
                   {project.type === "video" && (
-                    <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#1430d8] shadow-md">
+                    <span className="absolute right-2.5 top-2.5 flex h-8 w-8 items-center justify-center rounded-full bg-white/90 text-[#6d28d9] shadow-md">
                       <Play className="h-3.5 w-3.5 fill-current" />
                     </span>
                   )}
@@ -218,7 +218,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
 
                 <div className="flex flex-1 flex-col justify-between p-3.5 sm:p-4">
                   <div>
-                    <h3 className="font-display text-sm font-bold leading-snug text-[#0e0e0e] transition-colors group-hover:text-[#1430d8] sm:text-[15px]">
+                    <h3 className="font-display text-sm font-bold leading-snug text-[#0e0e0e] transition-colors group-hover:text-[#6d28d9] sm:text-[15px]">
                       {project.title}
                     </h3>
                     <p className="mt-1.5 line-clamp-2 text-[11px] leading-relaxed text-neutral-600">
@@ -232,7 +232,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                         event.stopPropagation();
                         onOpenProject(project);
                       }}
-                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-600 transition-colors hover:text-[#1430d8]"
+                      className="inline-flex items-center gap-1 text-[11px] font-semibold text-neutral-600 transition-colors hover:text-[#6d28d9]"
                     >
                       Ver Detalhes
                       <ArrowUpRight className="h-3 w-3" />
@@ -243,7 +243,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                       rel="noopener noreferrer"
                       onClick={(event) => event.stopPropagation()}
                       aria-label={`Abrir ${project.title} ao vivo`}
-                      className="inline-flex items-center gap-1 rounded-full bg-[#1430d8] px-2.5 py-1 text-[10.5px] font-bold text-white transition-colors hover:bg-[#0075f7]"
+                      className="inline-flex items-center gap-1 rounded-full bg-[#6d28d9] px-2.5 py-1 text-[10.5px] font-bold text-white transition-colors hover:bg-[#a855f7]"
                     >
                       {project.type === "video" ? "Assistir Vídeo" : project.type === "artwork" ? "Ver Arte" : "Demo ao Vivo"}
                       <ExternalLink className="h-3 w-3" />
@@ -261,7 +261,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
               id="portfolio-show-more-btn"
               type="button"
               onClick={() => setShowAll((value) => !value)}
-              className="inline-flex items-center gap-2 rounded-full bg-[#1430d8] px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-blue-600/20 transition-all hover:bg-[#0075f7] hover:shadow-lg"
+              className="inline-flex items-center gap-2 rounded-full bg-[#6d28d9] px-5 py-2.5 text-xs font-semibold text-white shadow-md shadow-purple-600/20 transition-all hover:bg-[#a855f7] hover:shadow-lg"
             >
               <span>{showAll ? "Mostrar Menos" : "Mostrar Mais"}</span>
               <ChevronDown className={`h-4 w-4 transition-transform ${showAll ? "rotate-180" : ""}`} />
@@ -281,7 +281,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
             ["Deploy Global", "Multi-moeda, localização e CDNs globais"],
           ].map(([title, text]) => (
             <div key={title} className="rounded-xl border border-neutral-200 bg-white p-3 shadow-2xs">
-              <p className="text-[9.5px] font-bold uppercase tracking-wider text-[#1430d8]">{title}</p>
+              <p className="text-[9.5px] font-bold uppercase tracking-wider text-[#6d28d9]">{title}</p>
               <p className="mt-1 text-[11px] leading-relaxed text-neutral-600">{text}</p>
             </div>
           ))}

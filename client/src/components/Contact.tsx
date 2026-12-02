@@ -111,12 +111,12 @@ ${message}`;
       <div className="mx-auto max-w-7xl xl:max-w-[1400px]">
         <div className="grid grid-cols-1 items-start gap-6 sm:gap-8 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <div className="inline-flex items-center gap-2 rounded-full border border-blue-100 bg-blue-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#1430d8] sm:text-xs">
+            <div className="inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9] sm:text-xs">
               <Send className="h-3.5 w-3.5" />
               Começar um Projeto
             </div>
             <h2 className="mt-3 font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0e0e0e] xs:text-3xl sm:text-4xl lg:text-[42px]">
-              Vamos Construir Algo <span className="text-gradient-blue">Incrível Juntos</span>
+              Vamos Construir Algo <span className="text-gradient-purple">Incrível Juntos</span>
             </h2>
             <p className="mt-3 max-w-md text-xs leading-relaxed text-neutral-600 sm:text-sm">
               Tem um projeto web, uma visão 3D interativa ou uma necessidade de design sob medida? Preencha o formulário ou fale direto com a gente.
@@ -129,7 +129,7 @@ ${message}`;
                 </p>
                 <a
                   href={`mailto:${BRAND.email}`}
-                  className="mt-1 flex items-center gap-2 font-display text-sm font-bold text-[#1430d8] hover:text-[#0075f7] sm:text-base"
+                  className="mt-1 flex items-center gap-2 font-display text-sm font-bold text-[#6d28d9] hover:text-[#a855f7] sm:text-base"
                 >
                   <Mail className="h-4 w-4" />
                   {BRAND.email}
@@ -147,7 +147,7 @@ ${message}`;
                   href={whatsappLink()}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="mt-1 flex items-center gap-2 font-display text-sm font-bold text-[#1430d8] hover:text-[#0075f7] sm:text-base"
+                  className="mt-1 flex items-center gap-2 font-display text-sm font-bold text-[#6d28d9] hover:text-[#a855f7] sm:text-base"
                 >
                   <Phone className="h-4 w-4" />
                   {BRAND.phoneDisplay}
@@ -159,7 +159,7 @@ ${message}`;
 
               <div className="rounded-2xl border border-neutral-200 bg-white p-4">
                 <p className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-wider text-neutral-500">
-                  <CreditCard className="h-3.5 w-3.5 text-[#1430d8]" />
+                  <CreditCard className="h-3.5 w-3.5 text-[#6d28d9]" />
                   Pagamento em 3 etapas
                 </p>
                 <p className="mt-1 font-display text-lg font-extrabold text-[#0e0e0e]">25% · 35% · 40%</p>
@@ -167,7 +167,7 @@ ${message}`;
                   {MILESTONES.map((milestone) => (
                     <div key={milestone.stage} className="flex items-center justify-between gap-2 text-[11px]">
                       <span className="text-neutral-600">{milestone.stage}</span>
-                      <span className="font-bold text-[#1430d8]">{milestone.percent}</span>
+                      <span className="font-bold text-[#6d28d9]">{milestone.percent}</span>
                     </div>
                   ))}
                 </div>
@@ -190,7 +190,7 @@ ${message}`;
                     onChange={(event) => setName(event.target.value)}
                     required
                     placeholder="Nome completo"
-                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   />
                 </label>
                 <label className="text-[11px] font-semibold text-neutral-700">
@@ -201,7 +201,7 @@ ${message}`;
                     onChange={(event) => setEmail(event.target.value)}
                     required
                     placeholder="voce@empresa.com"
-                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   />
                 </label>
                 <label className="text-[11px] font-semibold text-neutral-700">
@@ -210,7 +210,7 @@ ${message}`;
                     value={phone}
                     onChange={(event) => setPhone(event.target.value)}
                     placeholder="+55 41 9 0000-0000"
-                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   />
                 </label>
                 <label className="text-[11px] font-semibold text-neutral-700">
@@ -218,7 +218,7 @@ ${message}`;
                   <select
                     value={service}
                     onChange={(event) => handleService(event.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   >
                     {SERVICES.map((item) => (
                       <option key={item.id} value={item.title}>
@@ -232,7 +232,7 @@ ${message}`;
                   <select
                     value={category}
                     onChange={(event) => setCategory(event.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   >
                     {activeService.subcategories.map((item) => (
                       <option key={item} value={item}>
@@ -246,7 +246,7 @@ ${message}`;
                   <select
                     value={tech}
                     onChange={(event) => setTech(event.target.value)}
-                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                    className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                   >
                     {TECH_OPTIONS.map((option) => (
                       <option key={option} value={option}>
@@ -270,8 +270,8 @@ ${message}`;
                       onClick={() => setBudget(preset)}
                       className={`rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                         budget === preset
-                          ? "border-[#1430d8] bg-[#1430d8] text-white"
-                          : "border-neutral-200 bg-white text-neutral-600 hover:border-[#1430d8]/40 hover:text-[#1430d8]"
+                          ? "border-[#6d28d9] bg-[#6d28d9] text-white"
+                          : "border-neutral-200 bg-white text-neutral-600 hover:border-[#6d28d9]/40 hover:text-[#6d28d9]"
                       }`}
                     >
                       {preset}
@@ -282,8 +282,8 @@ ${message}`;
                     onClick={() => setBudget("Aberto a discussão")}
                     className={`rounded-full border px-2.5 py-1 text-[10.5px] font-semibold transition-colors ${
                       budget === "Aberto a discussão"
-                        ? "border-[#1430d8] bg-[#1430d8] text-white"
-                        : "border-neutral-200 bg-white text-neutral-600 hover:border-[#1430d8]/40 hover:text-[#1430d8]"
+                        ? "border-[#6d28d9] bg-[#6d28d9] text-white"
+                        : "border-neutral-200 bg-white text-neutral-600 hover:border-[#6d28d9]/40 hover:text-[#6d28d9]"
                     }`}
                   >
                     Aberto a discussão
@@ -296,14 +296,14 @@ ${message}`;
 
               <label className="mt-3 block text-[11px] font-semibold text-neutral-700">
                 <span className="inline-flex items-center gap-1.5">
-                  <Ticket className="h-3.5 w-3.5 text-[#1430d8]" />
+                  <Ticket className="h-3.5 w-3.5 text-[#6d28d9]" />
                   Token de parceiro (opcional)
                 </span>
                 <input
                   value={token}
                   onChange={(event) => setToken(event.target.value.toUpperCase())}
                   placeholder="CRI-PART-XXXX"
-                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 font-mono text-xs text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-[#1430d8]/50 focus:bg-white"
+                  className="mt-1 h-10 w-full rounded-lg border border-neutral-200 bg-neutral-50 px-3 font-mono text-xs text-neutral-900 outline-none placeholder:text-neutral-400 focus:border-[#6d28d9]/50 focus:bg-white"
                 />
               </label>
 
@@ -315,7 +315,7 @@ ${message}`;
                   required
                   rows={4}
                   placeholder="Conte o que você precisa: páginas, funcionalidades, referências, prazo desejado..."
-                  className="mt-1 w-full resize-none rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-900 outline-none focus:border-[#1430d8]/50 focus:bg-white"
+                  className="mt-1 w-full resize-none rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                 />
               </label>
 
@@ -338,7 +338,7 @@ ${message}`;
                 <button
                   type="button"
                   onClick={sendWhatsApp}
-                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#1430d8] to-[#0075f7] px-4 py-3 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.01] sm:text-sm"
+                  className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-gradient-to-r from-[#6d28d9] to-[#a855f7] px-4 py-3 text-xs font-bold text-white shadow-brand transition-transform hover:scale-[1.01] sm:text-sm"
                 >
                   <MessageCircle className="h-4 w-4" />
                   Enviar Pedido via WhatsApp
@@ -347,7 +347,7 @@ ${message}`;
                 <button
                   type="button"
                   onClick={sendEmail}
-                  className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-3 text-xs font-bold text-neutral-800 transition-colors hover:border-[#1430d8]/40 hover:text-[#1430d8] sm:text-sm"
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-neutral-300 bg-white px-4 py-3 text-xs font-bold text-neutral-800 transition-colors hover:border-[#6d28d9]/40 hover:text-[#6d28d9] sm:text-sm"
                 >
                   <Mail className="h-4 w-4" />
                   Enviar por E-mail
