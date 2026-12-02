@@ -190,7 +190,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                 }`}
               >
                 <div
-                  className={`relative overflow-hidden bg-neutral-100 ${
+                  className={`relative overflow-hidden bg-gradient-to-br from-[#10131a] via-[#252b38] to-[#0d0f14] ${
                     view === "list" ? "aspect-[16/10] sm:aspect-auto sm:h-auto sm:w-72 sm:shrink-0" : "aspect-[16/11]"
                   }`}
                 >
@@ -198,7 +198,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
                     src={project.imageUrl}
                     alt={project.title}
                     loading="lazy"
-                    className="h-full w-full object-cover object-top transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full object-contain p-1.5 transition-transform duration-700 group-hover:scale-[1.03] sm:p-2"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/70 via-transparent to-transparent opacity-80" />
                   <div className="absolute left-2.5 top-2.5 flex flex-wrap gap-1">
