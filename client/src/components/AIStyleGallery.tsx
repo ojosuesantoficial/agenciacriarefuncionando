@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ArrowRight, Check, Clipboard, Filter, Sparkles } from "lucide-react";
+import { ArrowRight, Check, Clipboard, Sparkles } from "lucide-react";
 import { AI_STYLES, type AIStyle } from "@/data/aiStyles";
 
 interface AIStyleGalleryProps {
@@ -38,29 +38,6 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
 
   return (
     <div className="mt-6">
-      <div className="mb-5 rounded-2xl border border-purple-100 bg-gradient-to-br from-purple-50 via-white to-fuchsia-50 p-4 sm:p-5">
-        <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
-          <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-purple-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9] sm:text-xs">
-              <Sparkles className="h-3.5 w-3.5 text-[#a855f7]" />
-              Catálogo completo
-            </div>
-            <h3 className="mt-3 font-display text-xl font-extrabold tracking-tight text-[#0e0e0e] sm:text-2xl">
-              Escolha o estilo da sua próxima foto
-            </h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 sm:text-sm">
-              Explore os 141 estilos disponíveis, veja o resultado de cada proposta e envie sua escolha junto com o pedido de orçamento.
-            </p>
-          </div>
-          <div className="flex shrink-0 items-center gap-2 rounded-xl border border-purple-100 bg-white px-3 py-2 text-xs font-bold text-[#6d28d9]">
-            <Filter className="h-3.5 w-3.5" />
-            {category === ALL_CATEGORIES
-              ? `7 linhas · ${AI_STYLES.length} no catálogo`
-              : `${visibleStyles.length} ${visibleStyles.length === 1 ? "estilo" : "estilos"}`}
-          </div>
-        </div>
-      </div>
-
       <div className="mb-5 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Filtrar estilos por categoria">
         {categories.map((item) => (
           <button

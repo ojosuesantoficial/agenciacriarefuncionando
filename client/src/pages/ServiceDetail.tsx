@@ -348,13 +348,15 @@ export default function ServiceDetail({
             <div>
               <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-xs font-bold uppercase tracking-wider text-[#6d28d9]">
                 <Box className="h-3.5 w-3.5 text-[#a855f7]" />
-                <span>{service.title} • Vitrine</span>
+                <span>{isAIPhotos ? "Escolha seu estilo" : `${service.title} • Vitrine`}</span>
               </div>
               <h2 className="font-display text-2xl font-extrabold tracking-tight text-[#0e0e0e] sm:text-4xl">
-                Vitrine de {service.title}
+                {isAIPhotos ? "Escolha o estilo da sua próxima foto" : `Vitrine de ${service.title}`}
               </h2>
               <p className="mt-2 max-w-2xl text-xs text-neutral-600 sm:text-sm">
-                Explore implementações reais de clientes em {service.title.toLowerCase()}:
+                {isAIPhotos
+                  ? "Explore os 141 estilos disponíveis, veja o resultado de cada proposta e envie sua escolha junto com o pedido de orçamento."
+                  : `Explore implementações reais de clientes em ${service.title.toLowerCase()}:`}
               </p>
             </div>
             <span className="inline-flex w-fit items-center rounded-full border border-neutral-200 bg-white px-3.5 py-1.5 text-xs font-bold text-[#6d28d9] shadow-2xs">
