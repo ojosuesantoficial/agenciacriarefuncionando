@@ -1,5 +1,6 @@
 import { useState } from "react";
 import Contact from "@/components/Contact";
+import AIStyleGallery from "@/components/AIStyleGallery";
 import FAQ from "@/components/FAQ";
 import Hero from "@/components/Hero";
 import Portfolio from "@/components/Portfolio";
@@ -11,6 +12,7 @@ import Services from "@/components/Services";
 import StudioSpace from "@/components/StudioSpace";
 import Team from "@/components/Team";
 import TechMarquee from "@/components/TechMarquee";
+import type { AIStyle } from "@/data/aiStyles";
 import type { Project, Review, Service } from "@/data/site";
 
 interface HomeProps {
@@ -21,7 +23,7 @@ export default function Home({ onOpenService }: HomeProps) {
   const [project, setProject] = useState<Project | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [newReviews, setNewReviews] = useState<Review[]>([]);
-  const [preset, setPreset] = useState<{ service?: string; token?: string; key: number }>({ key: 0 });
+  const [preset, setPreset] = useState<{ service?: string; token?: string; style?: string; key: number }>({ key: 0 });
 
   const scrollTo = (id: string) => {
     document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
@@ -29,6 +31,11 @@ export default function Home({ onOpenService }: HomeProps) {
 
   const requestQuote = (serviceTitle: string, token?: string) => {
     setPreset({ service: serviceTitle, token, key: Date.now() });
+    window.setTimeout(() => scrollTo("contact"), 60);
+  };
+
+  const selectAIStyle = (style: AIStyle) => {
+    setPreset({ service: "Fotos Feitas com IA", style: style.name, key: Date.now() });
     window.setTimeout(() => scrollTo("contact"), 60);
   };
 
@@ -41,12 +48,29 @@ export default function Home({ onOpenService }: HomeProps) {
       <TechMarquee />
       <Services onOpenService={onOpenService} onRequestQuote={(title) => requestQuote(title)} />
       <Portfolio onOpenProject={setProject} />
+      <section id="ai-photos-gallery" className="relative overflow-hidden border-t border-neutral-200/80 bg-[#fbfbfe] px-4 py-10 text-[#0e0e0e] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
+        <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[300px] w-[340px] -translate-x-1/2 bg-gradient-to-b from-purple-100/50 via-violet-50/30 to-transparent blur-[100px] sm:h-[400px] sm:w-[600px] md:w-[900px]" />
+        <div className="mx-auto max-w-7xl xl:max-w-[1400px]">
+          <div className="max-w-3xl">
+            <div className="mb-2 inline-flex items-center gap-2 rounded-full border border-purple-100 bg-purple-50 px-3 py-1 text-[10px] font-bold uppercase tracking-wider text-[#6d28d9] sm:text-xs">
+              <span>Direção Visual com IA</span>
+            </div>
+            <h2 className="font-display text-2xl font-extrabold leading-tight tracking-tight text-[#0e0e0e] xs:text-3xl sm:text-4xl md:text-5xl">
+              Veja também nossas Fotos Feitas com IA:
+            </h2>
+            <p className="mt-3 max-w-2xl text-xs leading-relaxed text-neutral-600 sm:text-sm md:text-base">
+              Escolha a que mais te agrada!
+            </p>
+          </div>
+          <AIStyleGallery onSelectStyle={selectAIStyle} />
+        </div>
+      </section>
       <Reviews newReviews={newReviews} onLeaveReview={() => setReviewOpen(true)} />
       <Team />
       <StudioSpace />
       <Referral />
       <FAQ />
-      <Contact presetService={preset.service} presetToken={preset.token} presetKey={preset.key} />
+      <Contact presetService={preset.service} presetToken={preset.token} presetStyle={preset.style} presetKey={preset.key} />
 
       <ProjectModal
         project={project}

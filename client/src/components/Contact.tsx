@@ -54,7 +54,7 @@ export default function Contact({ presetService, presetToken, presetKey, presetS
       }
     }
     if (presetToken) setToken(presetToken);
-    if (presetStyle) setSelectedStyle(presetStyle);
+    setSelectedStyle(presetStyle ?? "");
     setSentVia(null);
   }, [presetService, presetToken, presetStyle, presetKey]);
 
