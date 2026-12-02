@@ -104,7 +104,9 @@
 /* A experiência Fotos IA usa azul e branco sem alterar o ecossistema Sites 3D. */
 .site-fotosia [class*="text-[#6d28d9]"] { color: #2563eb !important; }
 .site-fotosia [class*="text-[#a855f7]"] { color: #60a5fa !important; }
+.site-fotosia [class*="text-[#c084fc]"] { color: #60a5fa !important; }
 .site-fotosia [class*="text-purple-"] { color: #2563eb !important; }
+.site-fotosia .text-gradient-purple { background-image: linear-gradient(135deg, #1d4ed8, #2563eb) !important; }
 .site-fotosia [class*="border-purple-"] { border-color: #bfdbfe !important; }
 .site-fotosia [class*="bg-purple-"] { background-color: #eff6ff !important; }
 .site-fotosia [class*="bg-[#6d28d9]"] { background-color: #2563eb !important; }
@@ -112,6 +114,8 @@
 .site-fotosia [class*="from-[#6d28d9]"] { --tw-gradient-from: #2563eb var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(37 99 235 / 0) var(--tw-gradient-to-position) !important; }
 .site-fotosia [class*="to-[#a855f7]"] { --tw-gradient-to: #60a5fa var(--tw-gradient-to-position) !important; }
 .site-fotosia [class*="via-[#0065ea]"] { --tw-gradient-via: #3b82f6 var(--tw-gradient-via-position) !important; }
+.site-fotosia [class*="via-[#a855f7]"] { --tw-gradient-via: #3b82f6 var(--tw-gradient-via-position) !important; }
+.site-fotosia [class*="hover:border-[#6d28d9]"] { --tw-border-opacity: 1; border-color: #60a5fa !important; }
 
 @keyframes marquee {
   from {

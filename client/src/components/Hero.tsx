@@ -101,7 +101,7 @@ export default function Hero({ onStartProject, onViewPortfolio, variant = "sites
         <svg className="absolute inset-0 h-full w-full opacity-[0.5]" preserveAspectRatio="none" viewBox="0 0 1440 900">
           <defs>
             <linearGradient id="hero-ribbon" x1="0" x2="1">
-              <stop offset="0%" stopColor="#a855f7" stopOpacity="0" />
+              <stop offset="0%" stopColor={isFotos ? "#60a5fa" : "#a855f7"} stopOpacity="0" />
               <stop offset="45%" stopColor={isFotos ? "#93c5fd" : "#c084fc"} stopOpacity="0.55" />
               <stop offset="100%" stopColor={isFotos ? "#2563eb" : "#6d28d9"} stopOpacity="0" />
             </linearGradient>
@@ -299,7 +299,7 @@ export default function Hero({ onStartProject, onViewPortfolio, variant = "sites
             }}
             className="col-span-3 flex flex-col items-center border-l border-white/20 transition-transform hover:scale-[1.02]"
           >
-            <span className="flex items-center gap-1 font-display text-2xl font-extrabold text-[#c084fc] drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[32px]">
+            <span className={`flex items-center gap-1 font-display text-2xl font-extrabold drop-shadow-[0_2px_12px_rgba(0,0,0,0.9)] sm:text-3xl lg:text-[32px] ${isFotos ? "text-blue-400" : "text-[#c084fc]"}`}>
               20% <ArrowUpRight className="h-5 w-5" />
             </span>
             <span className="mt-1 text-xs font-medium text-neutral-300 drop-shadow-[0_1px_4px_rgba(0,0,0,0.9)] lg:text-sm">Comissão por Projeto</span>
@@ -326,7 +326,7 @@ export default function Hero({ onStartProject, onViewPortfolio, variant = "sites
       <div className="relative z-10 mx-auto mt-4 hidden w-full max-w-7xl grid-cols-4 gap-2 border-t border-white/10 pt-4 sm:grid xl:max-w-[1400px]">
         {HIGHLIGHTS.map((item) => (
           <div key={item.title} className="flex items-center gap-2 rounded-lg px-2 py-1">
-            <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#a855f7]" />
+            <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${isFotos ? "bg-blue-400" : "bg-[#a855f7]"}`} />
             <div className="min-w-0">
               <p className="truncate text-[11px] font-semibold text-white lg:text-xs">{item.title}</p>
               <p className="truncate text-[10px] text-neutral-400">{item.text}</p>

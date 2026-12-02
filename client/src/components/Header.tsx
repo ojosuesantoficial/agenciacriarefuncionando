@@ -57,7 +57,9 @@ export default function Header({ isServicePage, siteLabel = "Agencia Criare", va
 
   const dark = !isServicePage && overHero;
   const navLinks = variant === "fotos"
-    ? NAV_LINKS.map((link) => link.id === "work" ? { ...link, id: "ai-photos-gallery", label: "Fotos IA", href: "#ai-photos-gallery" } : link)
+    ? NAV_LINKS
+        .filter((link) => link.id !== "studio")
+        .map((link) => link.id === "work" ? { ...link, id: "ai-photos-gallery", label: "Fotos IA", href: "#ai-photos-gallery" } : link)
     : NAV_LINKS;
 
   const handleNavigate = (id: string) => {

@@ -70,7 +70,7 @@ export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
         </div>
       </section>}
       <Reviews newReviews={newReviews} onLeaveReview={() => setReviewOpen(true)} />
-      <Team />
+      {!isFotos && <Team />}
       <StudioSpace />
       <Referral />
       <FAQ />
