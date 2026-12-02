@@ -7,6 +7,7 @@ interface AIStyleGalleryProps {
 }
 
 const ALL_CATEGORIES = "Todos";
+const ALL_CATEGORY_VISIBLE_LIMIT = 21;
 
 export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
   const [category, setCategory] = useState(ALL_CATEGORIES);
@@ -19,7 +20,9 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
   );
 
   const visibleStyles = useMemo(
-    () => category === ALL_CATEGORIES ? AI_STYLES : AI_STYLES.filter((style) => style.category === category),
+    () => category === ALL_CATEGORIES
+      ? AI_STYLES.slice(0, ALL_CATEGORY_VISIBLE_LIMIT)
+      : AI_STYLES.filter((style) => style.category === category),
     [category],
   );
 
@@ -46,12 +49,14 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
               Escolha o estilo da sua próxima foto
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-neutral-600 sm:text-sm">
-              Explore os 24 estilos disponíveis, veja o resultado de cada proposta e envie sua escolha junto com o pedido de orçamento.
+              Explore os 141 estilos disponíveis, veja o resultado de cada proposta e envie sua escolha junto com o pedido de orçamento.
             </p>
           </div>
           <div className="flex shrink-0 items-center gap-2 rounded-xl border border-purple-100 bg-white px-3 py-2 text-xs font-bold text-[#6d28d9]">
             <Filter className="h-3.5 w-3.5" />
-            {visibleStyles.length} {visibleStyles.length === 1 ? "estilo" : "estilos"}
+            {category === ALL_CATEGORIES
+              ? `7 linhas · ${AI_STYLES.length} no catálogo`
+              : `${visibleStyles.length} ${visibleStyles.length === 1 ? "estilo" : "estilos"}`}
           </div>
         </div>
       </div>
