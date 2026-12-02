@@ -59,13 +59,12 @@ export default function ServiceDetail({
   const prev = SERVICES[(index - 1 + SERVICES.length) % SERVICES.length];
   const next = SERVICES[(index + 1) % SERVICES.length];
 
-  const projects = useMemo(
-    () => PROJECTS.filter((project) => project.category === service.title),
-    [service.title],
-  );
-
   const is3D = service.id === "srv-3d-sites";
   const isAIPhotos = service.id === "srv-ai-photos";
+  const projects = useMemo(
+    () => is3D ? PROJECTS : PROJECTS.filter((project) => project.category === service.title),
+    [is3D, service.title],
+  );
   const buildCards = is3D
     ? THREE_D_TYPES.map((type) => ({
       id: type.id,
