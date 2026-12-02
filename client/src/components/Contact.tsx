@@ -16,6 +16,7 @@ interface ContactProps {
   presetService?: string;
   presetToken?: string;
   presetKey?: number;
+  presetStyle?: string;
 }
 
 const TECH_OPTIONS = [
@@ -25,7 +26,7 @@ const TECH_OPTIONS = [
   "Aberto a Recomendação",
 ];
 
-export default function Contact({ presetService, presetToken, presetKey }: ContactProps) {
+export default function Contact({ presetService, presetToken, presetKey, presetStyle }: ContactProps) {
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
   const [phone, setPhone] = useState("");
@@ -35,6 +36,7 @@ export default function Contact({ presetService, presetToken, presetKey }: Conta
   const [budget, setBudget] = useState("");
   const [token, setToken] = useState("");
   const [message, setMessage] = useState("");
+  const [selectedStyle, setSelectedStyle] = useState("");
   const [sentVia, setSentVia] = useState<"whatsapp" | "email" | null>(null);
   const [error, setError] = useState("");
 
@@ -52,8 +54,9 @@ export default function Contact({ presetService, presetToken, presetKey }: Conta
       }
     }
     if (presetToken) setToken(presetToken);
+    if (presetStyle) setSelectedStyle(presetStyle);
     setSentVia(null);
-  }, [presetService, presetToken, presetKey]);
+  }, [presetService, presetToken, presetStyle, presetKey]);
 
   const handleService = (value: string) => {
     setService(value);
@@ -61,11 +64,11 @@ export default function Contact({ presetService, presetToken, presetKey }: Conta
     setCategory(found?.subcategories[0] ?? "");
   };
 
-  const buildMessage = () => `Olá! Estou no site e quero fazer meu site. Pode me ajudar?
+  const buildMessage = () => `Olá! Estou no site e quero fazer meu projeto. Pode me ajudar?
 
 • Nome: ${name}
 • E-mail: ${email}${phone ? `\n• WhatsApp: ${phone}` : ""}
-• Serviço: ${service} — ${category}
+• Serviço: ${service} — ${category}${selectedStyle ? `\n• Estilo de foto escolhido: ${selectedStyle}` : ""}
 • Tecnologia preferida: ${tech}${budget ? `\n• Orçamento previsto: ${budget}` : ""}${token ? `\n• Token de parceiro: ${token}` : ""}
 
 Requisitos do projeto:
@@ -318,6 +321,15 @@ ${message}`;
                   className="mt-1 w-full resize-none rounded-lg border border-neutral-200 bg-neutral-50 p-3 text-xs text-neutral-900 outline-none focus:border-[#6d28d9]/50 focus:bg-white"
                 />
               </label>
+
+              {selectedStyle && (
+                <div className="mt-3 flex items-center justify-between gap-3 rounded-xl border border-purple-200 bg-purple-50 px-3 py-2.5 text-[11px] text-purple-900">
+                  <span><strong>Estilo selecionado:</strong> {selectedStyle}</span>
+                  <button type="button" onClick={() => setSelectedStyle("")} className="font-bold text-[#6d28d9] hover:text-[#a855f7]">
+                    Remover
+                  </button>
+                </div>
+              )}
 
               {error && (
                 <p className="mt-2 rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-[11px] font-semibold text-red-700">

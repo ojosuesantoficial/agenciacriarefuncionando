@@ -17,8 +17,10 @@ import {
   Wrench,
 } from "lucide-react";
 import Contact from "@/components/Contact";
+import AIStyleGallery from "@/components/AIStyleGallery";
 import ThreeDTypeModal from "@/components/ThreeDTypeModal";
 import { PROJECTS, SERVICES, THREE_D_TYPES, whatsappLink, type Project, type Service, type ThreeDType } from "@/data/site";
+import type { AIStyle } from "@/data/aiStyles";
 
 interface ServiceDetailProps {
   service: Service;
@@ -46,6 +48,8 @@ export default function ServiceDetail({
 }: ServiceDetailProps) {
   const [activeType, setActiveType] = useState<ThreeDType | null>(null);
   const [copied, setCopied] = useState(false);
+  const [selectedAIStyle, setSelectedAIStyle] = useState<AIStyle | null>(null);
+  const [styleSelectionKey, setStyleSelectionKey] = useState(0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: "auto" });
@@ -61,6 +65,7 @@ export default function ServiceDetail({
   );
 
   const is3D = service.id === "srv-2";
+  const isAIPhotos = service.id === "srv-ai-photos";
   const buildCards = is3D
     ? THREE_D_TYPES.map((type) => ({
       id: type.id,
@@ -91,6 +96,12 @@ export default function ServiceDetail({
 
   const scrollToInquiry = () => {
     document.getElementById("service-inquiry-section")?.scrollIntoView({ behavior: "smooth" });
+  };
+
+  const selectAIStyle = (style: AIStyle) => {
+    setSelectedAIStyle(style);
+    setStyleSelectionKey((current) => current + 1);
+    window.setTimeout(scrollToInquiry, 60);
   };
 
   return (
@@ -347,7 +358,9 @@ export default function ServiceDetail({
             </span>
           </div>
 
-          {projects.length === 0 ? (
+          {isAIPhotos ? (
+            <AIStyleGallery onSelectStyle={selectAIStyle} />
+          ) : projects.length === 0 ? (
             <div className="mt-6 rounded-2xl border border-dashed border-neutral-300 bg-white/70 p-8 text-center">
               <p className="text-sm font-semibold text-neutral-700">
                 Estamos preparando os próximos projetos desta disciplina.
@@ -424,7 +437,12 @@ export default function ServiceDetail({
               Resposta em 2–4h
             </span>
           </div>
-          <Contact presetService={service.title} presetToken={presetToken} presetKey={presetKey} />
+          <Contact
+            presetService={service.title}
+            presetToken={presetToken}
+            presetKey={(presetKey ?? 0) + styleSelectionKey}
+            presetStyle={selectedAIStyle?.name}
+          />
         </div>
       </div>
 
