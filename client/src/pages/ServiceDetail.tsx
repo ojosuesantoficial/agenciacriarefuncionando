@@ -266,6 +266,8 @@ export default function ServiceDetail({
           </div>
         </div>
 
+        {!isAIPhotos && (
+          <>
         {/* Included */}
         <div className="mt-10 rounded-xl border border-neutral-200/90 bg-white p-4 shadow-2xs sm:mt-14 sm:rounded-2xl sm:p-6">
           <div className="max-w-2xl">
@@ -337,6 +339,8 @@ export default function ServiceDetail({
             ))}
           </div>
         </div>
+          </>
+        )}
 
         {/* Showcase */}
         <div id="service-portfolio-showcase-section" className="mt-14 scroll-mt-28 sm:mt-20">
