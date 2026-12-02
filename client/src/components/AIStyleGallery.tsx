@@ -1,5 +1,5 @@
-import { useMemo, useState } from "react";
-import { ArrowRight, Check, Clipboard, Sparkles } from "lucide-react";
+import { useMemo, useRef, useState } from "react";
+import { ArrowLeft, ArrowRight, Check, Clipboard, Sparkles } from "lucide-react";
 import { AI_STYLES, type AIStyle } from "@/data/aiStyles";
 
 interface AIStyleGalleryProps {
@@ -13,6 +13,7 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
   const [category, setCategory] = useState(ALL_CATEGORIES);
   const [copiedId, setCopiedId] = useState<string | null>(null);
   const [failedImages, setFailedImages] = useState<Set<string>>(() => new Set());
+  const categoriesRef = useRef<HTMLDivElement>(null);
 
   const categories = useMemo(
     () => [ALL_CATEGORIES, ...Array.from(new Set(AI_STYLES.map((style) => style.category)))],
@@ -36,26 +37,55 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
     }
   };
 
+  const scrollCategories = (direction: "back" | "forward") => {
+    categoriesRef.current?.scrollBy({
+      left: direction === "forward" ? 280 : -280,
+      behavior: "smooth",
+    });
+  };
+
   return (
     <div className="mt-6">
-      <div className="mb-5 flex gap-2 overflow-x-auto pb-1 no-scrollbar" aria-label="Filtrar estilos por categoria">
-        {categories.map((item) => (
-          <button
-            key={item}
-            type="button"
-            onClick={() => setCategory(item)}
-            className={`shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors sm:text-xs ${
-              category === item
-                ? "border-[#6d28d9] bg-[#6d28d9] text-white shadow-sm shadow-purple-600/20"
-                : "border-neutral-200 bg-white text-neutral-600 hover:border-purple-300 hover:text-[#6d28d9]"
-            }`}
-          >
-            {item}
-            <span className={`ml-1.5 ${category === item ? "text-purple-100" : "text-neutral-400"}`}>
-              {item === ALL_CATEGORIES ? AI_STYLES.length : AI_STYLES.filter((style) => style.category === item).length}
-            </span>
-          </button>
-        ))}
+      <div className="mb-5 flex items-center gap-2" aria-label="Navegação dos filtros de categoria">
+        <button
+          type="button"
+          onClick={() => scrollCategories("back")}
+          aria-label="Ver categorias anteriores"
+          title="Categorias anteriores"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition-colors hover:border-purple-400 hover:bg-purple-50"
+        >
+          <ArrowLeft className="h-4 w-4" />
+        </button>
+        <div ref={categoriesRef} className="min-w-0 flex-1 overflow-x-auto pb-1 no-scrollbar" aria-label="Filtrar estilos por categoria">
+          <div className="flex min-w-max gap-2">
+            {categories.map((item) => (
+              <button
+                key={item}
+                type="button"
+                onClick={() => setCategory(item)}
+                className={`shrink-0 rounded-full border px-3.5 py-2 text-[11px] font-bold transition-colors sm:text-xs ${
+                  category === item
+                    ? "border-[#6d28d9] bg-[#6d28d9] text-white shadow-sm shadow-purple-600/20"
+                    : "border-neutral-200 bg-white text-neutral-600 hover:border-purple-300 hover:text-[#6d28d9]"
+                }`}
+              >
+                {item}
+                <span className={`ml-1.5 ${category === item ? "text-purple-100" : "text-neutral-400"}`}>
+                  {item === ALL_CATEGORIES ? AI_STYLES.length : AI_STYLES.filter((style) => style.category === item).length}
+                </span>
+              </button>
+            ))}
+          </div>
+        </div>
+        <button
+          type="button"
+          onClick={() => scrollCategories("forward")}
+          aria-label="Ver próximas categorias"
+          title="Próximas categorias"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition-colors hover:border-purple-400 hover:bg-purple-50"
+        >
+          <ArrowRight className="h-4 w-4" />
+        </button>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
