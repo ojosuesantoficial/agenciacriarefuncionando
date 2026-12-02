@@ -1,6 +1,8 @@
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import {
+  ArrowLeft,
   ArrowUpRight,
+  ArrowRight,
   ChevronDown,
   ExternalLink,
   LayoutGrid,
@@ -22,6 +24,7 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
   const [query, setQuery] = useState("");
   const [view, setView] = useState<"grid" | "list">("grid");
   const [showAll, setShowAll] = useState(false);
+  const categoriesRef = useRef<HTMLDivElement>(null);
 
   const filtered = useMemo(() => {
     const term = query.trim().toLowerCase();
@@ -39,6 +42,13 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
   }, [category, query]);
 
   const visible = showAll ? filtered : filtered.slice(0, 9);
+
+  const scrollCategories = (direction: "back" | "forward") => {
+    categoriesRef.current?.scrollBy({
+      left: direction === "forward" ? 280 : -280,
+      behavior: "smooth",
+    });
+  };
 
   return (
     <section
@@ -122,39 +132,61 @@ export default function Portfolio({ onOpenProject }: PortfolioProps) {
             </span>
           </div>
 
-          <div className="mt-2.5 flex items-center gap-1.5 overflow-x-auto pb-0.5 no-scrollbar sm:gap-2">
+          <div className="mt-2.5 flex items-center gap-2" aria-label="Navegação das categorias de sites">
             <span className="shrink-0 text-[10px] font-bold uppercase tracking-wider text-neutral-400">
               Categorias ({PORTFOLIO_CATEGORIES.length})
             </span>
-            {PORTFOLIO_CATEGORIES.map((item) => {
-              const count =
-                item === "Todos"
-                  ? PROJECTS.length
-                  : PROJECTS.filter((project) => (project.businessCategory ?? FALLBACK_BUSINESS_CATEGORY) === item).length;
-              const isActive = category === item;
-              return (
-                <button
-                  key={item}
-                  type="button"
-                  id={`portfolio-cat-tab-${item === "Todos" ? "all" : item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
-                  onClick={() => setCategory(item)}
-                  className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
-                    isActive
-                      ? "bg-[#6d28d9] text-white shadow-xs"
-                      : "border border-neutral-200/80 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-950"
-                  }`}
-                >
-                  <span>{item}</span>
-                  <span
-                    className={`rounded-full px-1.5 text-[10px] font-bold ${
-                      isActive ? "bg-white/20 text-white" : "border border-neutral-200/70 bg-white text-neutral-500"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+            <button
+              type="button"
+              onClick={() => scrollCategories("back")}
+              aria-label="Ver categorias anteriores"
+              title="Categorias anteriores"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition-colors hover:border-purple-400 hover:bg-purple-50"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+            </button>
+            <div ref={categoriesRef} className="min-w-0 flex-1 overflow-x-auto pb-0.5 no-scrollbar" aria-label="Filtrar sites por categoria">
+              <div className="flex min-w-max items-center gap-1.5 sm:gap-2">
+                {PORTFOLIO_CATEGORIES.map((item) => {
+                  const count =
+                    item === "Todos"
+                      ? PROJECTS.length
+                      : PROJECTS.filter((project) => (project.businessCategory ?? FALLBACK_BUSINESS_CATEGORY) === item).length;
+                  const isActive = category === item;
+                  return (
+                    <button
+                      key={item}
+                      type="button"
+                      id={`portfolio-cat-tab-${item === "Todos" ? "all" : item.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`}
+                      onClick={() => setCategory(item)}
+                      className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-1.5 text-xs font-semibold transition-all ${
+                        isActive
+                          ? "bg-[#6d28d9] text-white shadow-xs"
+                          : "border border-neutral-200/80 bg-neutral-50 text-neutral-700 hover:border-neutral-300 hover:bg-neutral-100 hover:text-neutral-950"
+                      }`}
+                    >
+                      <span>{item}</span>
+                      <span
+                        className={`rounded-full px-1.5 text-[10px] font-bold ${
+                          isActive ? "bg-white/20 text-white" : "border border-neutral-200/70 bg-white text-neutral-500"
+                        }`}
+                      >
+                        {count}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={() => scrollCategories("forward")}
+              aria-label="Ver próximas categorias"
+              title="Próximas categorias"
+              className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-purple-200 bg-white text-[#6d28d9] shadow-sm transition-colors hover:border-purple-400 hover:bg-purple-50"
+            >
+              <ArrowRight className="h-3.5 w-3.5" />
+            </button>
           </div>
         </div>
 
