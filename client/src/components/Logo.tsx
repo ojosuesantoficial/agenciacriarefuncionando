@@ -2,33 +2,14 @@ interface LogoMarkProps {
   className?: string;
 }
 
-/** Monogram used in the header, footer and favicon. */
+/** Official brand image used in the header and footer. */
 export function LogoMark({ className = "h-9 w-9" }: LogoMarkProps) {
   return (
     <span
       className={`${className} relative inline-flex items-center justify-center overflow-hidden rounded-[10px] bg-white shadow-[0_2px_10px_rgba(168,85,247,0.25)] ring-1 ring-slate-300/70`}
       aria-hidden="true"
     >
-      <svg viewBox="0 0 40 40" className="h-full w-full">
-        <defs>
-          <linearGradient id="criare-mark" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stopColor="#a855f7" />
-            <stop offset="100%" stopColor="#6d28d9" />
-          </linearGradient>
-        </defs>
-        <path
-          d="M20 7.5 31.5 32h-5.6l-2.2-5.2h-7.4L14.1 32H8.5L20 7.5Zm0 8.6-2.3 6.1h4.6L20 16.1Z"
-          fill="url(#criare-mark)"
-        />
-        <path
-          d="M28.6 8.4a12.8 12.8 0 0 1 2.1 6.4"
-          stroke="#a855f7"
-          strokeWidth="2.4"
-          strokeLinecap="round"
-          fill="none"
-          opacity="0.75"
-        />
-      </svg>
+      <img src="/images/brand/criare-logo.png" alt="" className="h-full w-full object-cover" />
     </span>
   );
 }

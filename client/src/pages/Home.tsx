@@ -8,6 +8,7 @@ import Referral from "@/components/Referral";
 import ReviewModal from "@/components/ReviewModal";
 import Reviews from "@/components/Reviews";
 import Services from "@/components/Services";
+import StudioSpace from "@/components/StudioSpace";
 import Team from "@/components/Team";
 import TechMarquee from "@/components/TechMarquee";
 import type { Project, Review, Service } from "@/data/site";
@@ -42,6 +43,7 @@ export default function Home({ onOpenService }: HomeProps) {
       <Portfolio onOpenProject={setProject} />
       <Reviews newReviews={newReviews} onLeaveReview={() => setReviewOpen(true)} />
       <Team />
+      <StudioSpace />
       <Referral />
       <FAQ />
       <Contact presetService={preset.service} presetToken={preset.token} presetKey={preset.key} />

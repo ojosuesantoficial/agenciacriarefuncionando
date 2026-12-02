@@ -20,6 +20,7 @@ export const NAV_LINKS = [
   { id: "work", label: "Portfólio", href: "#work" },
   { id: "reviews", label: "Avaliações", href: "#reviews" },
   { id: "studio", label: "Equipe", href: "#studio" },
+  { id: "office", label: "Nossa Sede", href: "#office" },
   { id: "referral", label: "Parceiros", href: "#referral" },
   { id: "faq", label: "FAQ", href: "#faq" },
   { id: "contact", label: "Contato", href: "#contact" },
