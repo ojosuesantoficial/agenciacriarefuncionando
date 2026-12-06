@@ -11,6 +11,9 @@ export type AIStyle = {
 
 export const AI_STYLES_SOURCE = "https://santfy.online/estilos";
 
+
+const NATAL_SANTA_PROMPT = "Apresentando fielmente TODAS AS PESSOAS DA FOTO ANEXADA, utilizando a imagem de referência como base principal e preservando com 100% de fidelidade suas características originais — rosto, traços faciais, cor da pele, corpo, cabelo, expressões, idade aparente e proporções corporais, sem alterações na aparência natural. Não adicionar, remover ou substituir nenhuma das pessoas da fotografia original.\n\nUm retrato cinematográfico, extremamente realista e encantador de TODAS AS PESSOAS DA FOTO ANEXADA, felizes e sorridentes, reunidas ao lado do próprio Papai Noel em um cenário mágico de Natal na neve. O Papai Noel está próximo da família, vestindo seu tradicional traje vermelho de veludo, com acabamento em pele branca, cinto preto com fivela dourada, botas pretas e luvas. Sua barba branca é longa, volumosa e extremamente realista, com um gorro vermelho natalino. Ele apresenta uma expressão simpática, acolhedora e alegre, transmitindo toda a magia do Natal.\n\nAs pessoas da foto estão usando roupas de inverno elegantes e aconchegantes, como casacos natalinos, cachecóis, luvas e gorros de lã, com texturas de tecidos, costuras e detalhes extremamente realistas. As roupas devem respeitar a aparência e as características naturais de cada pessoa, sem modificar seus rostos ou corpos.\n\nO cenário acontece em uma belíssima paisagem natalina completamente coberta de neve, com árvores de pinheiros nevadas, pequenas luzes douradas iluminando os galhos, uma charmosa cabana de madeira decorada para o Natal e uma grande árvore natalina ao fundo. Flocos de neve caem suavemente ao redor da família. Há presentes natalinos cuidadosamente posicionados próximos à árvore, lanternas iluminadas e pequenos detalhes decorativos que criam uma atmosfera mágica e acolhedora. Ao fundo, uma paisagem de montanhas cobertas de neve completa o ambiente, com céu de inverno em tons suaves e iluminação natural cinematográfica.\n\nA composição deve transmitir a sensação de um ensaio fotográfico profissional de Natal, com a família e o Papai Noel em primeiro plano, todos bem visíveis, próximos uns dos outros e olhando para a câmera. A neve deve apresentar textura natural e realista, com iluminação suave refletindo no ambiente. Sem multidões, sem personagens adicionais e sem excesso de elementos decorativos.\n\nIluminação cinematográfica profissional, profundidade de campo, detalhes extremamente definidos, cores natalinas sofisticadas, fotografia fotorrealista, ultra qualidade, aparência de fotografia feita com câmera profissional. Mantenha os rostos 100% naturais e fiéis à imagem de referência, sem embelezamento artificial ou alterações de identidade. Todos aparecem juntos ao lado do Papai Noel, em uma composição familiar, alegre e emocionante. Fotografia em estilo selfie POV, sem mostrar celular.";
+
 export const AI_STYLES: AIStyle[] = [
   {
     "id": "a841819e-b277-4c78-8ff9-7b7437d1954d",
@@ -1421,5 +1424,75 @@ export const AI_STYLES: AIStyle[] = [
     "imageUrl": "/images/ai-styles/140-anivers-rio-29-confiante-style-an.png",
     "sourcePreviewUrl": "https://images.media.io/ai-effects/gemini-birthday9.png",
     "previewAvailableLocally": true
-  }
+  },
+  {
+    "id": "style-natal-papai-noel-1",
+    "name": "Família com Papai Noel",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/061-pessoas-com-papai-noel.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-papai-noel-2",
+    "name": "Família com Papai Noel na Neve",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/062-familia-com-papai-noel-1.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-papai-noel-3",
+    "name": "Encontro com Papai Noel",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/063-familia-encontra-papai-noel-1.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-papai-noel-4",
+    "name": "Natal em Família na Neve",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/064-familia-encontra-papai-noel-2.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-papai-noel-5",
+    "name": "Família ao Lado do Papai Noel",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/065-familia-com-papai-noel-2.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-papai-noel-6",
+    "name": "Retrato Natalino com Papai Noel",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/066-retrato-com-papai-noel.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-papai-noel-7",
+    "name": "Selfie de Natal com Papai Noel",
+    "prompt": NATAL_SANTA_PROMPT,
+    "category": "Natal",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal/067-pessoas-com-papai-noel-2k.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
 ];

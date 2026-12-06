@@ -16,7 +16,11 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
   const categoriesRef = useRef<HTMLDivElement>(null);
 
   const categories = useMemo(
-    () => [ALL_CATEGORIES, ...Array.from(new Set(AI_STYLES.map((style) => style.category)))],
+    () => [
+      ALL_CATEGORIES,
+      "Natal",
+      ...Array.from(new Set(AI_STYLES.map((style) => style.category))).filter((item) => item !== "Natal"),
+    ],
     [],
   );
 
