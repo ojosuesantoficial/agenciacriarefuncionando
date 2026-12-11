@@ -49,7 +49,7 @@ export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
         onViewPortfolio={() => scrollTo(isFotos ? "ai-photos-gallery" : "work")}
       />
       {!isFotos && <TechMarquee />}
-      <Services services={visibleServices} variant={variant} onOpenService={onOpenService} onRequestQuote={(title) => requestQuote(title)} />
+      {!isFotos && <Services services={visibleServices} variant={variant} onOpenService={onOpenService} onRequestQuote={(title) => requestQuote(title)} />}
       {!isFotos && <Portfolio onOpenProject={setProject} />}
       {isFotos && <section id="ai-photos-gallery" className="relative overflow-hidden border-t border-neutral-200/80 bg-[#fbfbfe] px-4 py-10 text-[#0e0e0e] sm:px-6 sm:py-16 lg:px-8 lg:py-20">
         <div className="pointer-events-none absolute left-1/2 top-20 -z-10 h-[300px] w-[340px] -translate-x-1/2 bg-gradient-to-b from-blue-100/60 via-sky-50/40 to-transparent blur-[100px] sm:h-[400px] sm:w-[600px] md:w-[900px]" />

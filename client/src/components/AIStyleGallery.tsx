@@ -18,8 +18,9 @@ export default function AIStyleGallery({ onSelectStyle }: AIStyleGalleryProps) {
   const categories = useMemo(
     () => [
       ALL_CATEGORIES,
+      "Natal Infantil",
       "Natal",
-      ...Array.from(new Set(AI_STYLES.map((style) => style.category))).filter((item) => item !== "Natal"),
+      ...Array.from(new Set(AI_STYLES.map((style) => style.category))).filter((item) => item !== "Natal Infantil" && item !== "Natal"),
     ],
     [],
   );

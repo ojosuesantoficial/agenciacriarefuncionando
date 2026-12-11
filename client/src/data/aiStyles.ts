@@ -14,6 +14,8 @@ export const AI_STYLES_SOURCE = "https://santfy.online/estilos";
 
 const NATAL_SANTA_PROMPT = "Apresentando fielmente TODAS AS PESSOAS DA FOTO ANEXADA, utilizando a imagem de referência como base principal e preservando com 100% de fidelidade suas características originais — rosto, traços faciais, cor da pele, corpo, cabelo, expressões, idade aparente e proporções corporais, sem alterações na aparência natural. Não adicionar, remover ou substituir nenhuma das pessoas da fotografia original.\n\nUm retrato cinematográfico, extremamente realista e encantador de TODAS AS PESSOAS DA FOTO ANEXADA, felizes e sorridentes, reunidas ao lado do próprio Papai Noel em um cenário mágico de Natal na neve. O Papai Noel está próximo da família, vestindo seu tradicional traje vermelho de veludo, com acabamento em pele branca, cinto preto com fivela dourada, botas pretas e luvas. Sua barba branca é longa, volumosa e extremamente realista, com um gorro vermelho natalino. Ele apresenta uma expressão simpática, acolhedora e alegre, transmitindo toda a magia do Natal.\n\nAs pessoas da foto estão usando roupas de inverno elegantes e aconchegantes, como casacos natalinos, cachecóis, luvas e gorros de lã, com texturas de tecidos, costuras e detalhes extremamente realistas. As roupas devem respeitar a aparência e as características naturais de cada pessoa, sem modificar seus rostos ou corpos.\n\nO cenário acontece em uma belíssima paisagem natalina completamente coberta de neve, com árvores de pinheiros nevadas, pequenas luzes douradas iluminando os galhos, uma charmosa cabana de madeira decorada para o Natal e uma grande árvore natalina ao fundo. Flocos de neve caem suavemente ao redor da família. Há presentes natalinos cuidadosamente posicionados próximos à árvore, lanternas iluminadas e pequenos detalhes decorativos que criam uma atmosfera mágica e acolhedora. Ao fundo, uma paisagem de montanhas cobertas de neve completa o ambiente, com céu de inverno em tons suaves e iluminação natural cinematográfica.\n\nA composição deve transmitir a sensação de um ensaio fotográfico profissional de Natal, com a família e o Papai Noel em primeiro plano, todos bem visíveis, próximos uns dos outros e olhando para a câmera. A neve deve apresentar textura natural e realista, com iluminação suave refletindo no ambiente. Sem multidões, sem personagens adicionais e sem excesso de elementos decorativos.\n\nIluminação cinematográfica profissional, profundidade de campo, detalhes extremamente definidos, cores natalinas sofisticadas, fotografia fotorrealista, ultra qualidade, aparência de fotografia feita com câmera profissional. Mantenha os rostos 100% naturais e fiéis à imagem de referência, sem embelezamento artificial ou alterações de identidade. Todos aparecem juntos ao lado do Papai Noel, em uma composição familiar, alegre e emocionante. Fotografia em estilo selfie POV, sem mostrar celular.";
 
+const NATAL_INFANTIL_PROMPT = 'Use a foto anexada como referência principal e preserve com máxima fidelidade a identidade e as características naturais da criança — rosto, pele, cabelo, idade aparente, proporções, expressão e pose. Crie um ensaio fotográfico infantil de Natal ou mesversário, conforme a referência, com cenário festivo acolhedor, árvore de Natal, presentes, luzes quentes, enfeites delicados e figurino infantil elegante. A criança deve permanecer como protagonista, com aparência natural, anatomia correta, textura realista de pele e tecidos, iluminação suave de estúdio e composição profissional. Reproduza fielmente o estilo visual, as cores, os elementos decorativos e a atmosfera da imagem anexada, sem adicionar pessoas, textos, logotipos ou objetos que não estejam na referência. Fotografia fotorrealista, alta definição, profundidade de campo natural e acabamento de campanha profissional para ensaio infantil.';
+
 export const AI_STYLES: AIStyle[] = [
   {
     "id": "a841819e-b277-4c78-8ff9-7b7437d1954d",
@@ -1495,4 +1497,144 @@ export const AI_STYLES: AIStyle[] = [
     "sourcePreviewUrl": "",
     "previewAvailableLocally": true
   },
+  {
+    "id": "style-natal-infantil-1",
+    "name": 'Ensaio Infantil de Natal 01',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/068-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-2",
+    "name": 'Ensaio Infantil de Natal 02',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/069-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-3",
+    "name": 'Ensaio Infantil de Natal 03',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/070-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-4",
+    "name": 'Mesversário Natalino 01',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/071-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-5",
+    "name": 'Ensaio Infantil de Natal 04',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/072-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-6",
+    "name": 'Ensaio Infantil de Natal 05',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/073-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-7",
+    "name": 'Meu Primeiro Natal',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/074-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-8",
+    "name": 'Mesversário Natalino 02',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/075-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-9",
+    "name": 'Aniversário Infantil Azul',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/076-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-10",
+    "name": 'Aniversário Infantil 03',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/077-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-11",
+    "name": 'Mesversário Natalino 03',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/078-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-12",
+    "name": 'Ensaio Infantil de Natal 06',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/079-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-13",
+    "name": 'Ensaio Infantil de Natal 07',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/080-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  },
+  {
+    "id": "style-natal-infantil-14",
+    "name": 'Mesversário Natalino 04',
+    "prompt": NATAL_INFANTIL_PROMPT,
+    "category": "Natal Infantil",
+    "uses": 0,
+    "imageUrl": "/images/ai-styles/natal-infantil/081-natal-infantil.jpg",
+    "sourcePreviewUrl": "",
+    "previewAvailableLocally": true
+  }
 ];
