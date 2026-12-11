@@ -1499,7 +1499,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-1",
-    "name": 'Ensaio Infantil de Natal 01',
+    "name": 'Meu Quarto Ano Dourado',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1509,7 +1509,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-2",
-    "name": 'Ensaio Infantil de Natal 02',
+    "name": 'Princesinha do Bolo Lilás',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1519,7 +1519,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-3",
-    "name": 'Ensaio Infantil de Natal 03',
+    "name": 'Dois Anos de Encanto',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1529,7 +1529,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-4",
-    "name": 'Mesversário Natalino 01',
+    "name": 'Meu Primeiro Natal Encantado',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1539,7 +1539,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-5",
-    "name": 'Ensaio Infantil de Natal 04',
+    "name": 'Natal do Bebê Feliz',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1549,7 +1549,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-6",
-    "name": 'Ensaio Infantil de Natal 05',
+    "name": 'Pequena Estrela de Natal',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1559,7 +1559,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-7",
-    "name": 'Meu Primeiro Natal',
+    "name": 'Meu Primeiro Natal em Família',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1569,7 +1569,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-8",
-    "name": 'Mesversário Natalino 02',
+    "name": 'Um Ano de Doçura Azul',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1579,7 +1579,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-9",
-    "name": 'Aniversário Infantil Azul',
+    "name": 'Três Anos de Aventuras',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1589,7 +1589,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-10",
-    "name": 'Aniversário Infantil 03',
+    "name": 'Mesversário Natalino Encantado',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1599,7 +1599,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-11",
-    "name": 'Mesversário Natalino 03',
+    "name": 'Natalinho do Bebê',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1609,7 +1609,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-12",
-    "name": 'Ensaio Infantil de Natal 06',
+    "name": 'Quatro Anos de Magia Dourada',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1619,7 +1619,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-13",
-    "name": 'Ensaio Infantil de Natal 07',
+    "name": 'Quatro Anos de Memórias',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,
@@ -1629,7 +1629,7 @@ export const AI_STYLES: AIStyle[] = [
   },
   {
     "id": "style-natal-infantil-14",
-    "name": 'Mesversário Natalino 04',
+    "name": 'Princesinha do Primeiro Natal',
     "prompt": NATAL_INFANTIL_PROMPT,
     "category": "Natal Infantil",
     "uses": 0,

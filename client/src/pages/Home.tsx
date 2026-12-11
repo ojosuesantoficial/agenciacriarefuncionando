@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Contact from "@/components/Contact";
 import AIStyleGallery from "@/components/AIStyleGallery";
+import AIStyleLeadModal from "@/components/AIStyleLeadModal";
 import FAQ from "@/components/FAQ";
 import Hero from "@/components/Hero";
 import Portfolio from "@/components/Portfolio";
@@ -23,6 +24,7 @@ export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
   const [project, setProject] = useState<Project | null>(null);
   const [reviewOpen, setReviewOpen] = useState(false);
   const [newReviews, setNewReviews] = useState<Review[]>([]);
+  const [selectedAIStyle, setSelectedAIStyle] = useState<AIStyle | null>(null);
   const [preset, setPreset] = useState<{ service?: string; token?: string; style?: string; key: number }>({ key: 0 });
   const isFotos = variant === "fotos";
   const visibleServices = isFotos ? SERVICES.filter((service) => ["srv-ai-photos", "srv-3d-videos"].includes(service.id)) : SERVICES.filter((service) => service.id === "srv-3d-sites");
@@ -38,7 +40,7 @@ export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
 
   const selectAIStyle = (style: AIStyle) => {
     setPreset({ service: "Fotos Feitas com IA", style: style.name, key: Date.now() });
-    window.setTimeout(() => scrollTo("contact"), 60);
+    setSelectedAIStyle(style);
   };
 
   return (
@@ -84,6 +86,7 @@ export default function Home({ onOpenService, variant = "sites" }: HomeProps) {
         onClose={() => setReviewOpen(false)}
         onSubmit={(review) => setNewReviews((current) => [review, ...current])}
       />
+      <AIStyleLeadModal style={selectedAIStyle} onClose={() => setSelectedAIStyle(null)} />
     </main>
   );
 }

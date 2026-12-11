@@ -18,6 +18,7 @@ import {
 } from "lucide-react";
 import Contact from "@/components/Contact";
 import AIStyleGallery from "@/components/AIStyleGallery";
+import AIStyleLeadModal from "@/components/AIStyleLeadModal";
 import ThreeDTypeModal from "@/components/ThreeDTypeModal";
 import { PROJECTS, SERVICES, THREE_D_TYPES, whatsappLink, type Project, type Service, type ThreeDType } from "@/data/site";
 import type { AIStyle } from "@/data/aiStyles";
@@ -102,7 +103,6 @@ export default function ServiceDetail({
   const selectAIStyle = (style: AIStyle) => {
     setSelectedAIStyle(style);
     setStyleSelectionKey((current) => current + 1);
-    window.setTimeout(scrollToInquiry, 60);
   };
 
   return (
@@ -462,6 +462,7 @@ export default function ServiceDetail({
         onClose={() => setActiveType(null)}
         onRequest={scrollToInquiry}
       />
+      <AIStyleLeadModal style={selectedAIStyle} onClose={() => setSelectedAIStyle(null)} />
     </div>
   );
 }
